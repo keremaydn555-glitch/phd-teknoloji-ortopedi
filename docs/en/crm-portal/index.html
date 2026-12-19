@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHD Teknoloji — Sağlık Turizmi CRM Sistemi | Right Choice Turkiye</title>
+    <link rel="icon" type="image/png" href="/phd-teknoloji-ortopedi/wp-content/uploads/phd/phd-favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body style="margin:0;padding:0;background:#f1f5f9;font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#0f172a;">
+<style>
+.crm-shell { display:grid; grid-template-columns: 266px 1fr; min-height: 100vh; background:#f1f5f9; }
+.crm-shell.is-embed { min-height: 100%; }
+.crm-sidebar { background:linear-gradient(180deg,#071e3d 0%,#0f3868 100%); color:#e2e8f0; padding:22px 16px; display:flex; flex-direction:column; gap:7px; }
+.crm-logo-box { padding:4px 8px 16px; border-bottom:1px solid rgba(255,255,255,0.1); margin-bottom:8px; }
+.crm-logo-box img { height:31px; width:auto; margin-bottom:9px; display:block; }
+.crm-slogan { display:inline-block; background:rgba(56,189,248,0.18); color:#7dd3fc; border:1px solid rgba(56,189,248,0.35); font-size:0.69rem; font-weight:800; padding:3px 10px; border-radius:999px; letter-spacing:0.06em; text-transform:uppercase; }
+.crm-nav-btn { display:flex; align-items:center; justify-content:space-between; width:100%; text-align:left; background:transparent; color:#cbd5e1; border:none; padding:11px 13px; border-radius:11px; font-family:inherit; font-size:0.87rem; font-weight:600; cursor:pointer; }
+.crm-nav-btn:hover { background:rgba(255,255,255,0.08); color:#fff; }
+.crm-nav-btn.active { background:#0284c7; color:#ffffff; box-shadow:0 6px 18px rgba(2,132,199,0.38); }
+.crm-nav-pill { background:rgba(255,255,255,0.16); color:#fff; font-size:0.7rem; padding:2px 7px; border-radius:999px; font-weight:800; }
+.crm-sidebar-foot { margin-top:auto; padding-top:14px; border-top:1px solid rgba(255,255,255,0.1); font-size:0.77rem; color:#94a3b8; line-height:1.6; }
+.crm-sidebar-foot a { display:inline-flex; align-items:center; gap:6px; color:#7dd3fc; text-decoration:none; font-weight:700; margin-bottom:8px; }
+
+.crm-main { display:flex; flex-direction:column; min-width:0; }
+.crm-topbar { background:#ffffff; border-bottom:1px solid #e2e8f0; padding:14px 26px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; position:sticky; top:0; z-index:40; }
+.crm-topbar-title h1 { margin:0; font-size:1.18rem; color:#071e3d; font-weight:800; display:flex; align-items:center; gap:8px; }
+.crm-live-dot { width:9px; height:9px; border-radius:50%; background:#10b981; display:inline-block; box-shadow:0 0 0 4px rgba(16,185,129,0.2); }
+.crm-topbar-title span { font-size:0.79rem; color:#64748b; }
+.crm-topbar-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+
+.crm-btn { display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:9px; font-family:inherit; font-weight:700; font-size:0.83rem; cursor:pointer; border:1px solid transparent; text-decoration:none; }
+.crm-btn-primary { background:linear-gradient(135deg,#0f3868 0%,#0284c7 100%); color:#fff; box-shadow:0 6px 14px -4px rgba(2,132,199,0.45); }
+.crm-btn-emerald { background:#059669; color:#fff; }
+.crm-btn-ghost { background:#f8fafc; color:#0f172a; border-color:#cbd5e1; }
+.crm-btn-ghost:hover { background:#eff6ff; border-color:#93c5fd; }
+.crm-btn-ghost.active { background:#0f3868; color:#fff; border-color:#0f3868; }
+.crm-btn-danger { background:#fef2f2; color:#dc2626; border-color:#fecaca; }
+.crm-btn-sm { padding:5px 9px; font-size:0.76rem; border-radius:7px; }
+
+.crm-content { padding:22px 26px 40px; }
+.crm-tab-pane { display:none; }
+.crm-tab-pane.active { display:block; }
+
+.crm-kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:20px; }
+.crm-kpi { background:#ffffff; border:1px solid #e2e8f0; border-radius:15px; padding:18px 20px; box-shadow:0 4px 14px rgba(15,23,42,0.04); }
+.crm-kpi-label { font-size:0.76rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:#64748b; margin-bottom:6px; display:flex; justify-content:space-between; }
+.crm-kpi-val { font-size:1.7rem; font-weight:800; color:#071e3d; line-height:1.18; }
+.crm-kpi-sub { font-size:0.79rem; color:#059669; font-weight:600; margin-top:6px; }
+
+.crm-grid-2 { display:grid; grid-template-columns:1.3fr 1fr; gap:18px; margin-bottom:20px; }
+.crm-grid-equal { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:20px; }
+.crm-panel { background:#ffffff; border:1px solid #e2e8f0; border-radius:16px; padding:20px; box-shadow:0 4px 14px rgba(15,23,42,0.04); margin-bottom:20px; }
+.crm-panel-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:15px; flex-wrap:wrap; }
+.crm-panel-head h2 { margin:0; font-size:1.03rem; color:#071e3d; font-weight:800; }
+
+.crm-table-wrap { overflow-x:auto; }
+.crm-table { width:100%; border-collapse:collapse; min-width:720px; font-size:0.85rem; }
+.crm-table th { text-align:left; padding:11px 13px; background:#f8fafc; color:#475569; font-weight:700; border-bottom:1px solid #e2e8f0; font-size:0.76rem; text-transform:uppercase; letter-spacing:0.04em; }
+.crm-table td { padding:12px 13px; border-bottom:1px solid #f1f5f9; vertical-align:middle; }
+.crm-table tr:hover td { background:#f8fafc; }
+
+.crm-badge { display:inline-block; padding:4px 9px; border-radius:999px; font-size:0.73rem; font-weight:700; }
+.st-lead { background:#e0f2fe; color:#0369a1; }
+.st-proposal { background:#fef3c7; color:#b45309; }
+.st-travel { background:#ede9fe; color:#6d28d9; }
+.st-surgery { background:#fce7f3; color:#be185d; }
+.st-completed { background:#d1fae5; color:#047857; }
+.pay-paid { background:#dcfce7; color:#15803d; }
+.pay-deposit { background:#fef9c3; color:#a16207; }
+.pay-pending { background:#fee2e2; color:#b91c1c; }
+
+/* Drag & Drop Kanban */
+.crm-kanban { display:grid; grid-template-columns:repeat(5, minmax(175px, 1fr)); gap:10px; overflow-x:auto; padding-bottom:8px; }
+.crm-k-col { background:rgba(226,232,240,0.65); border:2px dashed transparent; border-radius:14px; padding:12px; display:flex; flex-direction:column; gap:10px; min-height:470px; transition:border-color .15s, background .15s; }
+.crm-k-col.drag-over { border-color:#0284c7; background:#e0f2fe; }
+.crm-k-head { padding:2px 4px 8px; border-bottom:2px solid rgba(15,56,104,0.12); }
+.crm-k-head-top { display:flex; justify-content:space-between; align-items:center; font-weight:800; font-size:0.82rem; color:#071e3d; }
+.crm-k-sub { font-size:0.74rem; color:#0284c7; font-weight:700; margin-top:3px; }
+.crm-k-count { background:#0f3868; color:#fff; border-radius:999px; padding:2px 8px; font-size:0.72rem; }
+.crm-k-card { background:#ffffff; border:1px solid #cbd5e1; border-radius:12px; padding:12px; box-shadow:0 3px 8px rgba(15,23,42,0.05); cursor:grab; }
+.crm-k-card:active { cursor:grabbing; opacity:0.85; }
+.crm-k-card h4 { margin:0 0 4px; font-size:0.9rem; color:#071e3d; }
+.crm-k-meta { font-size:0.76rem; color:#475569; margin-bottom:8px; line-height:1.45; }
+.crm-k-foot { display:flex; justify-content:space-between; align-items:center; gap:5px; padding-top:8px; border-top:1px solid #f1f5f9; }
+.crm-k-foot select { font-size:0.73rem; padding:3px 5px; border-radius:6px; border:1px solid #cbd5e1; background:#f8fafc; font-family:inherit; max-width:120px; }
+
+/* Calendar Grid (December 2026) */
+.crm-cal-grid { display:grid; grid-template-columns:repeat(7, 1fr); gap:6px; }
+.crm-cal-dow { text-align:center; font-size:0.75rem; font-weight:800; color:#475569; padding:6px 0; background:#f8fafc; border-radius:8px; }
+.crm-cal-day { background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; min-height:76px; padding:6px; font-size:0.76rem; }
+.crm-cal-day.has-event { background:#ffffff; border-color:#93c5fd; box-shadow:0 2px 8px rgba(2,132,199,0.08); }
+.crm-cal-num { font-weight:800; color:#334155; margin-bottom:4px; display:block; }
+.crm-cal-chip { display:block; background:#e0f2fe; color:#075985; border-left:3px solid #0284c7; padding:3px 5px; border-radius:5px; font-size:0.69rem; font-weight:700; margin-bottom:3px; cursor:pointer; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.crm-cal-chip:hover { background:#bae6fd; }
+
+/* Tasks List */
+.crm-task-item { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; padding:11px 13px; border:1px solid #e2e8f0; border-radius:11px; margin-bottom:9px; background:#fff; }
+.crm-task-item.done { opacity:0.6; background:#f8fafc; }
+.crm-task-item.done .crm-task-title { text-decoration:line-through; }
+
+/* WhatsApp Chat Bubbles */
+.wa-chat-box { background:#efeae2; border-radius:12px; padding:14px; max-height:250px; overflow-y:auto; display:flex; flex-direction:column; gap:9px; margin-bottom:10px; border:1px solid #cbd5e1; }
+.wa-bubble { max-width:84%; padding:9px 13px; border-radius:12px; font-size:0.84rem; line-height:1.45; box-shadow:0 1px 3px rgba(0,0,0,0.08); }
+.wa-in { align-self:flex-start; background:#ffffff; color:#0f172a; border-top-left-radius:2px; }
+.wa-out { align-self:flex-end; background:#d9fdd3; color:#064e3b; border-top-right-radius:2px; }
+.wa-Quick-row { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+
+/* Modals */
+.crm-modal-bg { position:fixed; inset:0; background:rgba(7,30,61,0.68); display:none; align-items:center; justify-content:center; z-index:999; padding:18px; }
+.crm-modal-bg.open { display:flex; }
+.crm-modal { background:#fff; border-radius:18px; max-width:720px; width:100%; padding:24px; max-height:92vh; overflow-y:auto; box-shadow:0 25px 50px -12px rgba(0,0,0,0.35); }
+.crm-form-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.crm-field label { display:block; font-size:0.79rem; font-weight:700; color:#334155; margin-bottom:4px; }
+.crm-field input, .crm-field select, .crm-field textarea { width:100%; padding:8px 11px; border:1.5px solid #cbd5e1; border-radius:9px; font-family:inherit; font-size:0.86rem; box-sizing:border-box; }
+
+/* Bar Chart */
+.crm-bars { display:flex; align-items:flex-end; gap:14px; height:180px; padding:16px 8px 0; border-bottom:1px solid #e2e8f0; }
+.crm-bar-col { flex:1; display:flex; flex-direction:column; align-items:center; gap:5px; }
+.crm-bar { width:100%; max-width:44px; background:linear-gradient(180deg,#38bdf8 0%,#0f3868 100%); border-radius:8px 8px 0 0; }
+.crm-bar-lbl { font-size:0.74rem; font-weight:700; color:#475569; margin-top:5px; }
+.crm-bar-val { font-size:0.71rem; font-weight:700; color:#0284c7; }
+
+@media print {
+  body * { visibility:hidden; }
+  #crmQuotePrintArea, #crmQuotePrintArea * { visibility:visible; }
+  #crmQuotePrintArea { position:fixed; inset:0; background:#fff; padding:24px; }
+}
+@media (max-width: 1024px) {
+  .crm-shell { grid-template-columns: 1fr; }
+  .crm-kpis { grid-template-columns: repeat(2, 1fr); }
+  .crm-grid-2, .crm-grid-equal { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .crm-kpis, .crm-form-grid { grid-template-columns: 1fr; }
+}
+</style>
+
+<div class="crm-shell ">
+    <!-- SIDEBAR -->
+    <aside class="crm-sidebar">
+        <div class="crm-logo-box">
+            <img src="/phd-teknoloji-ortopedi/wp-content/uploads/phd/phd-logo-white.png" alt="PHD Teknoloji">
+            <span class="crm-slogan">★ Right Choice Turkiye</span>
+            <div style="font-size:0.75rem;color:#94a3b8;margin-top:6px;">
+                Enterprise Health Tourism CRM v3.0            </div>
+        </div>
+
+        <button type="button" class="crm-nav-btn active" data-tab="dashboard">
+            <span>📊 1. Executive Dashboard</span>
+        </button>
+        <button type="button" class="crm-nav-btn" data-tab="patients">
+            <span>👥 2. Patient & WhatsApp CRM</span>
+            <span class="crm-nav-pill">7</span>
+        </button>
+        <button type="button" class="crm-nav-btn" data-tab="pipeline">
+            <span>🗂️ 3. Drag-Drop Pipeline</span>
+        </button>
+        <button type="button" class="crm-nav-btn" data-tab="logistics">
+            <span>✈️ 4. Calendar, Flight & Tasks</span>
+            <span class="crm-nav-pill">4</span>
+        </button>
+        <button type="button" class="crm-nav-btn" data-tab="analytics">
+            <span>📈 5. Finance & Turquality</span>
+        </button>
+
+        <div class="crm-sidebar-foot">
+                            <a href="/phd-teknoloji-ortopedi/en/home/">← Back to Website</a><br>
+                        <div>🌐 www.rightchoiceturkiye.com</div>
+            <div>✉️ info@rightchoiceturkiye.com</div>
+            <div>📞 +90 (850) 777 00 22</div>
+        </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="crm-main">
+        <header class="crm-topbar">
+            <div class="crm-topbar-title">
+                <h1><span class="crm-live-dot"></span> PHD Teknoloji — Health Tourism CRM Suite</h1>
+                <span>Orthopedic Surgery • Live Website Form Sync • Proforma Quote • Turquality 5448/10962</span>
+            </div>
+            <div class="crm-topbar-actions">
+                <a class="crm-btn crm-btn-ghost" href="#export-csv" data-static-csv="1">
+                    📥 Export Excel (CSV)                </a>
+                <a class="crm-btn crm-btn-ghost " href="/phd-teknoloji-ortopedi/crm/">🇹🇷 TR</a>
+                <a class="crm-btn crm-btn-ghost active" href="/phd-teknoloji-ortopedi/en/crm-portal/">🇬🇧 EN</a>
+                <button type="button" class="crm-btn crm-btn-primary" onclick="openPatientFormModal(null)">
+                    + New Patient                </button>
+            </div>
+        </header>
+
+        <div class="crm-content">
+            <!-- =========================================================
+                 MODULE 1: EXECUTIVE DASHBOARD
+                 ========================================================= -->
+            <section class="crm-tab-pane active" id="tab-dashboard">
+                <div class="crm-kpis">
+                    <div class="crm-kpi">
+                        <div class="crm-kpi-label"><span>Active Patient Files</span><span>👥</span></div>
+                        <div class="crm-kpi-val">7</div>
+                        <div class="crm-kpi-sub">↑ 7 active countries</div>
+                    </div>
+                    <div class="crm-kpi">
+                        <div class="crm-kpi-label"><span>Total Package Revenue</span><span>💶</span></div>
+                        <div class="crm-kpi-val">€52.900</div>
+                        <div class="crm-kpi-sub">Collected: €29.800 (56%)</div>
+                    </div>
+                    <div class="crm-kpi">
+                        <div class="crm-kpi-label"><span>Scheduled Surgeries</span><span>🏥</span></div>
+                        <div class="crm-kpi-val">4</div>
+                        <div class="crm-kpi-sub">MAKO Robotic, 4K ACL & Spine</div>
+                    </div>
+                    <div class="crm-kpi">
+                        <div class="crm-kpi-label"><span>Open Coordinator Tasks</span><span>✅</span></div>
+                        <div class="crm-kpi-val">4 / 5</div>
+                        <div class="crm-kpi-sub" style="cursor:pointer;color:#0284c7;" onclick="switchCrmTab('logistics')">Manage Team Tasks →</div>
+                    </div>
+                </div>
+
+                <div class="crm-grid-2">
+                    <div class="crm-panel" style="margin-bottom:0;">
+                        <div class="crm-panel-head">
+                            <h2>Monthly Health Tourism Revenue (€) — 2026</h2>
+                            <span class="crm-badge st-completed">Right Choice Turkiye</span>
+                        </div>
+                                                <div class="crm-bars">
+                                                            <div class="crm-bar-col">
+                                    <span class="crm-bar-val">€34k</span>
+                                    <div class="crm-bar" style="height:72.5px;"></div>
+                                    <span class="crm-bar-lbl">Jul</span>
+                                </div>
+                                                            <div class="crm-bar-col">
+                                    <span class="crm-bar-val">€41.5k</span>
+                                    <div class="crm-bar" style="height:89.9px;"></div>
+                                    <span class="crm-bar-lbl">Aug</span>
+                                </div>
+                                                            <div class="crm-bar-col">
+                                    <span class="crm-bar-val">€38.9k</span>
+                                    <div class="crm-bar" style="height:84.1px;"></div>
+                                    <span class="crm-bar-lbl">Sep</span>
+                                </div>
+                                                            <div class="crm-bar-col">
+                                    <span class="crm-bar-val">€47.2k</span>
+                                    <div class="crm-bar" style="height:105.85px;"></div>
+                                    <span class="crm-bar-lbl">Oct</span>
+                                </div>
+                                                            <div class="crm-bar-col">
+                                    <span class="crm-bar-val">€51.8k</span>
+                                    <div class="crm-bar" style="height:118.9px;"></div>
+                                    <span class="crm-bar-lbl">Nov</span>
+                                </div>
+                                                            <div class="crm-bar-col">
+                                    <span class="crm-bar-val">€52.9k</span>
+                                    <div class="crm-bar" style="height:133.4px;"></div>
+                                    <span class="crm-bar-lbl">Dec</span>
+                                </div>
+                                                    </div>
+                    </div>
+
+                    <div class="crm-panel" style="margin-bottom:0;">
+                        <div class="crm-panel-head">
+                            <h2>Sales & Treatment Funnel</h2>
+                        </div>
+                                                    <div style="margin-bottom:12px;">
+                                <div style="display:flex;justify-content:space-between;font-size:0.81rem;font-weight:700;margin-bottom:3px;">
+                                    <span>New Lead / MRI Review</span>
+                                    <span>2 • €8.900</span>
+                                </div>
+                                <div style="height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
+                                    <div style="height:100%;width:29%;background:linear-gradient(90deg,#0f3868,#0284c7);border-radius:999px;"></div>
+                                </div>
+                            </div>
+                                                    <div style="margin-bottom:12px;">
+                                <div style="display:flex;justify-content:space-between;font-size:0.81rem;font-weight:700;margin-bottom:3px;">
+                                    <span>Quote Sent</span>
+                                    <span>1 • €14.500</span>
+                                </div>
+                                <div style="height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
+                                    <div style="height:100%;width:14%;background:linear-gradient(90deg,#0f3868,#0284c7);border-radius:999px;"></div>
+                                </div>
+                            </div>
+                                                    <div style="margin-bottom:12px;">
+                                <div style="display:flex;justify-content:space-between;font-size:0.81rem;font-weight:700;margin-bottom:3px;">
+                                    <span>Flight &amp; Hotel Booked</span>
+                                    <span>2 • €12.000</span>
+                                </div>
+                                <div style="height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
+                                    <div style="height:100%;width:29%;background:linear-gradient(90deg,#0f3868,#0284c7);border-radius:999px;"></div>
+                                </div>
+                            </div>
+                                                    <div style="margin-bottom:12px;">
+                                <div style="display:flex;justify-content:space-between;font-size:0.81rem;font-weight:700;margin-bottom:3px;">
+                                    <span>In Surgery / Inpatient</span>
+                                    <span>1 • €8.400</span>
+                                </div>
+                                <div style="height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
+                                    <div style="height:100%;width:14%;background:linear-gradient(90deg,#0f3868,#0284c7);border-radius:999px;"></div>
+                                </div>
+                            </div>
+                                                    <div style="margin-bottom:12px;">
+                                <div style="display:flex;justify-content:space-between;font-size:0.81rem;font-weight:700;margin-bottom:3px;">
+                                    <span>Discharged / Follow-up</span>
+                                    <span>1 • €9.100</span>
+                                </div>
+                                <div style="height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
+                                    <div style="height:100%;width:14%;background:linear-gradient(90deg,#0f3868,#0284c7);border-radius:999px;"></div>
+                                </div>
+                            </div>
+                                            </div>
+                </div>
+
+                <div class="crm-grid-equal">
+                    <div class="crm-panel" style="margin-bottom:0;">
+                        <div class="crm-panel-head">
+                            <h2>👨‍⚕️ Orthopedic Surgeon Performance</h2>
+                        </div>
+                                                    <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #f1f5f9;font-size:0.86rem;">
+                                <div>
+                                    <strong>Doç. Dr. Elif Soylu</strong><br>
+                                    <span style="font-size:0.75rem;color:#64748b;">2 active patients</span>
+                                </div>
+                                <span class="crm-badge st-lead" style="font-size:0.82rem;">€9.800</span>
+                            </div>
+                                                    <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #f1f5f9;font-size:0.86rem;">
+                                <div>
+                                    <strong>Prof. Dr. Selim Karahan</strong><br>
+                                    <span style="font-size:0.75rem;color:#64748b;">3 active patients</span>
+                                </div>
+                                <span class="crm-badge st-lead" style="font-size:0.82rem;">€24.300</span>
+                            </div>
+                                                    <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #f1f5f9;font-size:0.86rem;">
+                                <div>
+                                    <strong>Op. Dr. Zeynep Aksoy</strong><br>
+                                    <span style="font-size:0.75rem;color:#64748b;">1 active patients</span>
+                                </div>
+                                <span class="crm-badge st-lead" style="font-size:0.82rem;">€4.300</span>
+                            </div>
+                                                    <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #f1f5f9;font-size:0.86rem;">
+                                <div>
+                                    <strong>Op. Dr. Murat Demirtaş</strong><br>
+                                    <span style="font-size:0.75rem;color:#64748b;">1 active patients</span>
+                                </div>
+                                <span class="crm-badge st-lead" style="font-size:0.82rem;">€14.500</span>
+                            </div>
+                                            </div>
+
+                    <div class="crm-panel" style="margin-bottom:0;">
+                        <div class="crm-panel-head">
+                            <h2>🌍 International Patient Distribution by Country</h2>
+                        </div>
+                        <div style="display:flex;flex-wrap:wrap;gap:9px;">
+                                                            <div style="flex:1 1 45%;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 13px;display:flex;justify-content:space-between;align-items:center;">
+                                    <span style="font-weight:700;font-size:0.85rem;">🌐 İtalya</span>
+                                    <span class="crm-badge st-completed">1 Patient</span>
+                                </div>
+                                                            <div style="flex:1 1 45%;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 13px;display:flex;justify-content:space-between;align-items:center;">
+                                    <span style="font-weight:700;font-size:0.85rem;">🌐 Bulgaristan</span>
+                                    <span class="crm-badge st-completed">1 Patient</span>
+                                </div>
+                                                            <div style="flex:1 1 45%;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 13px;display:flex;justify-content:space-between;align-items:center;">
+                                    <span style="font-weight:700;font-size:0.85rem;">🌐 Hollanda</span>
+                                    <span class="crm-badge st-completed">1 Patient</span>
+                                </div>
+                                                            <div style="flex:1 1 45%;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 13px;display:flex;justify-content:space-between;align-items:center;">
+                                    <span style="font-weight:700;font-size:0.85rem;">🌐 Fransa</span>
+                                    <span class="crm-badge st-completed">1 Patient</span>
+                                </div>
+                                                            <div style="flex:1 1 45%;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 13px;display:flex;justify-content:space-between;align-items:center;">
+                                    <span style="font-weight:700;font-size:0.85rem;">🌐 BAE</span>
+                                    <span class="crm-badge st-completed">1 Patient</span>
+                                </div>
+                                                            <div style="flex:1 1 45%;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 13px;display:flex;justify-content:space-between;align-items:center;">
+                                    <span style="font-weight:700;font-size:0.85rem;">🌐 İngiltere</span>
+                                    <span class="crm-badge st-completed">1 Patient</span>
+                                </div>
+                                                            <div style="flex:1 1 45%;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 13px;display:flex;justify-content:space-between;align-items:center;">
+                                    <span style="font-weight:700;font-size:0.85rem;">🌐 Almanya</span>
+                                    <span class="crm-badge st-completed">1 Patient</span>
+                                </div>
+                                                    </div>
+                    </div>
+                </div>
+
+                <div class="crm-panel">
+                    <div class="crm-panel-head">
+                        <h2>Quick Patient Actions & Recent Leads</h2>
+                        <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="switchCrmTab('patients')">
+                            Open Full Directory →                        </button>
+                    </div>
+                    <div class="crm-table-wrap">
+                        <table class="crm-table">
+                            <thead>
+                                <tr>
+                                    <th>File No</th>
+                                    <th>Patient & Country</th>
+                                    <th>Procedure & Doctor</th>
+                                    <th>Stage</th>
+                                    <th>Quick Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                                                    <tr>
+                                        <td><strong>PHD-CRM-1047</strong></td>
+                                        <td><strong>Marco Rossi</strong><br><span style="font-size:0.76rem;color:#64748b;">🌍 İtalya (Milano)</span></td>
+                                        <td>Omuz Rotator Manşet 4K Artroskopi + PRP<br><span style="font-size:0.76rem;color:#0284c7;font-weight:700;">Doç. Dr. Elif Soylu</span></td>
+                                        <td><span class="crm-badge st-lead">New Lead / MRI Review</span></td>
+                                        <td style="display:flex;gap:6px;flex-wrap:wrap;">
+                                            <button type="button" class="crm-btn crm-btn-emerald crm-btn-sm" onclick="openPatientNotes(7)">💬 WhatsApp</button>
+                                            <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openProformaQuote(7)">📄 Quote PDF</button>
+                                            <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openPatientFormModal(7)">✏️</button>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td><strong>PHD-CRM-1046</strong></td>
+                                        <td><strong>Elena Petrova</strong><br><span style="font-size:0.76rem;color:#64748b;">🌍 Bulgaristan (Sofya)</span></td>
+                                        <td>Unikondiler (Yarım) Robotik Diz Protezi<br><span style="font-size:0.76rem;color:#0284c7;font-weight:700;">Prof. Dr. Selim Karahan</span></td>
+                                        <td><span class="crm-badge st-travel">Flight &amp; Hotel Booked</span></td>
+                                        <td style="display:flex;gap:6px;flex-wrap:wrap;">
+                                            <button type="button" class="crm-btn crm-btn-emerald crm-btn-sm" onclick="openPatientNotes(6)">💬 WhatsApp</button>
+                                            <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openProformaQuote(6)">📄 Quote PDF</button>
+                                            <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openPatientFormModal(6)">✏️</button>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td><strong>PHD-CRM-1045</strong></td>
+                                        <td><strong>Hendrik Van Dijk</strong><br><span style="font-size:0.76rem;color:#64748b;">🌍 Hollanda (Amsterdam)</span></td>
+                                        <td>El Bileği Mikrocerrahi &amp; Sinir Rekonstrüksiyonu<br><span style="font-size:0.76rem;color:#0284c7;font-weight:700;">Op. Dr. Zeynep Aksoy</span></td>
+                                        <td><span class="crm-badge st-lead">New Lead / MRI Review</span></td>
+                                        <td style="display:flex;gap:6px;flex-wrap:wrap;">
+                                            <button type="button" class="crm-btn crm-btn-emerald crm-btn-sm" onclick="openPatientNotes(5)">💬 WhatsApp</button>
+                                            <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openProformaQuote(5)">📄 Quote PDF</button>
+                                            <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openPatientFormModal(5)">✏️</button>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td><strong>PHD-CRM-1044</strong></td>
+                                        <td><strong>Sophie Laurent</strong><br><span style="font-size:0.76rem;color:#64748b;">🌍 Fransa (Paris)</span></td>
+                                        <td>Robotik Total Kalça Protezi + AlterG Rehabilitasyon<br><span style="font-size:0.76rem;color:#0284c7;font-weight:700;">Prof. Dr. Selim Karahan</span></td>
+                                        <td><span class="crm-badge st-completed">Discharged / Follow-up</span></td>
+                                        <td style="display:flex;gap:6px;flex-wrap:wrap;">
+                                            <button type="button" class="crm-btn crm-btn-emerald crm-btn-sm" onclick="openPatientNotes(4)">💬 WhatsApp</button>
+                                            <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openProformaQuote(4)">📄 Quote PDF</button>
+                                            <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openPatientFormModal(4)">✏️</button>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td><strong>PHD-CRM-1043</strong></td>
+                                        <td><strong>Fatima Al-Mansoor</strong><br><span style="font-size:0.76rem;color:#64748b;">🌍 BAE (Dubai)</span></td>
+                                        <td>3B Navigasyonlu Skolyoz ve Omurga Cerrahisi<br><span style="font-size:0.76rem;color:#0284c7;font-weight:700;">Op. Dr. Murat Demirtaş</span></td>
+                                        <td><span class="crm-badge st-proposal">Quote Sent</span></td>
+                                        <td style="display:flex;gap:6px;flex-wrap:wrap;">
+                                            <button type="button" class="crm-btn crm-btn-emerald crm-btn-sm" onclick="openPatientNotes(3)">💬 WhatsApp</button>
+                                            <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openProformaQuote(3)">📄 Quote PDF</button>
+                                            <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openPatientFormModal(3)">✏️</button>
+                                        </td>
+                                    </tr>
+                                                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 MODULE 2: FULL PATIENT CRUD + WHATSAPP + PROFORMA PDF
+                 ========================================================= -->
+            <section class="crm-tab-pane" id="tab-patients">
+                <div class="crm-panel">
+                    <div class="crm-panel-head">
+                        <h2>2. Patient Management, WhatsApp Live Log & Proforma Quote Generator</h2>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                            <input type="text" id="crmSearchInput" oninput="filterPatientsTable()" placeholder="Search name, country, code..." style="padding:8px 12px;border:1.5px solid #cbd5e1;border-radius:9px;font-family:inherit;font-size:0.84rem;min-width:210px;">
+                            <select id="crmStageFilter" onchange="filterPatientsTable()" style="padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:9px;font-family:inherit;font-size:0.84rem;">
+                                <option value="">All Stages</option>
+                                                                    <option value="lead">New Lead / MRI Review</option>
+                                                                    <option value="proposal">Quote Sent</option>
+                                                                    <option value="travel">Flight &amp; Hotel Booked</option>
+                                                                    <option value="surgery">In Surgery / Inpatient</option>
+                                                                    <option value="completed">Discharged / Follow-up</option>
+                                                            </select>
+                            <select id="crmDoctorFilter" onchange="filterPatientsTable()" style="padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:9px;font-family:inherit;font-size:0.84rem;">
+                                <option value="">All Surgeons</option>
+                                <option>Prof. Dr. Selim Karahan</option>
+                                <option>Doç. Dr. Elif Soylu</option>
+                                <option>Op. Dr. Murat Demirtaş</option>
+                                <option>Op. Dr. Zeynep Aksoy</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="crm-table-wrap">
+                        <table class="crm-table" id="crmPatientsTable">
+                            <thead>
+                                <tr>
+                                    <th>Code</th>
+                                    <th>Patient & Contact</th>
+                                    <th>Treatment & Surgeon</th>
+                                    <th>Stage</th>
+                                    <th>Financial (€)</th>
+                                    <th>CRM Operations</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                                                    <tr data-stage="lead" data-doctor="Doç. Dr. Elif Soylu">
+                                        <td><strong>PHD-CRM-1047</strong><br><span style="font-size:0.74rem;color:#64748b;">İtalya (Milano)</span></td>
+                                        <td>
+                                            <strong>Marco Rossi</strong><br>
+                                            <span style="font-size:0.76rem;color:#64748b;">📞 +39 347 812 6604<br>✉️ m.rossi@example.it</span>
+                                        </td>
+                                        <td>
+                                            <strong>Omuz Rotator Manşet 4K Artroskopi + PRP</strong><br>
+                                            <span style="font-size:0.77rem;color:#0284c7;font-weight:700;">👨‍⚕️ Doç. Dr. Elif Soylu</span>
+                                        </td>
+                                        <td><span class="crm-badge st-lead">New Lead / MRI Review</span></td>
+                                        <td>
+                                            <strong>€4.600</strong><br>
+                                            <span style="font-size:0.75rem;color:#059669;font-weight:700;">✓ €0</span>
+                                        </td>
+                                        <td>
+                                            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                                                <button type="button" class="crm-btn crm-btn-emerald crm-btn-sm" onclick="openPatientNotes(7)">💬 WhatsApp</button>
+                                                <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openProformaQuote(7)">📄 Quote</button>
+                                                <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openPaymentPrompt(7)">💶</button>
+                                                <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openPatientFormModal(7)">✏️</button>
+                                                <button type="button" class="crm-btn crm-btn-danger crm-btn-sm" onclick="deleteCrmPatient(7)">🗑️</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                                                    <tr data-stage="travel" data-doctor="Prof. Dr. Selim Karahan">
+                                        <td><strong>PHD-CRM-1046</strong><br><span style="font-size:0.74rem;color:#64748b;">Bulgaristan (Sofya)</span></td>
+                                        <td>
+                                            <strong>Elena Petrova</strong><br>
+                                            <span style="font-size:0.76rem;color:#64748b;">📞 +359 88 741 2903<br>✉️ e.petrova@example.bg</span>
+                                        </td>
+                                        <td>
+                                            <strong>Unikondiler (Yarım) Robotik Diz Protezi</strong><br>
+                                            <span style="font-size:0.77rem;color:#0284c7;font-weight:700;">👨‍⚕️ Prof. Dr. Selim Karahan</span>
+                                        </td>
+                                        <td><span class="crm-badge st-travel">Flight &amp; Hotel Booked</span></td>
+                                        <td>
+                                            <strong>€6.800</strong><br>
+                                            <span style="font-size:0.75rem;color:#059669;font-weight:700;">✓ €6.800</span>
+                                        </td>
+                                        <td>
+                                            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                                                <button type="button" class="crm-btn crm-btn-emerald crm-btn-sm" onclick="openPatientNotes(6)">💬 WhatsApp</button>
+                                                <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openProformaQuote(6)">📄 Quote</button>
+                                                <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openPaymentPrompt(6)">💶</button>
+                                                <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openPatientFormModal(6)">✏️</button>
+                                                <button type="button" class="crm-btn crm-btn-danger crm-btn-sm" onclick="deleteCrmPatient(6)">🗑️</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                                                    <tr data-stage="lead" data-doctor="Op. Dr. Zeynep Aksoy">
+                                        <td><strong>PHD-CRM-1045</strong><br><span style="font-size:0.74rem;color:#64748b;">Hollanda (Amsterdam)</span></td>
+                                        <td>
+                                            <strong>Hendrik Van Dijk</strong><br>
+                                            <span style="font-size:0.76rem;color:#64748b;">📞 +31 6 2910 4481<br>✉️ h.vandijk@example.nl</span>
+                                        </td>
+                                        <td>
+                                            <strong>El Bileği Mikrocerrahi &amp; Sinir Rekonstrüksiyonu</strong><br>
+                                            <span style="font-size:0.77rem;color:#0284c7;font-weight:700;">👨‍⚕️ Op. Dr. Zeynep Aksoy</span>
+                                        </td>
+                                        <td><span class="crm-badge st-lead">New Lead / MRI Review</span></td>
+                                        <td>
+                                            <strong>€4.300</strong><br>
+                                            <span style="font-size:0.75rem;color:#059669;font-weight:700;">✓ €0</span>
+                                        </td>
+                                        <td>
+                                            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                                                <button type="button" class="crm-btn crm-btn-emerald crm-btn-sm" onclick="openPatientNotes(5)">💬 WhatsApp</button>
+                                                <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openProformaQuote(5)">📄 Quote</button>
+                                                <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openPaymentPrompt(5)">💶</button>
+                                                <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openPatientFormModal(5)">✏️</button>
+                                                <button type="button" class="crm-btn crm-btn-danger crm-btn-sm" onclick="deleteCrmPatient(5)">🗑️</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                                                    <tr data-stage="completed" data-doctor="Prof. Dr. Selim Karahan">
+                                        <td><strong>PHD-CRM-1044</strong><br><span style="font-size:0.74rem;color:#64748b;">Fransa (Paris)</span></td>
+                                        <td>
+                                            <strong>Sophie Laurent</strong><br>
+                                            <span style="font-size:0.76rem;color:#64748b;">📞 +33 6 42 88 19 05<br>✉️ s.laurent@example.fr</span>
+                                        </td>
+                                        <td>
+                                            <strong>Robotik Total Kalça Protezi + AlterG Rehabilitasyon</strong><br>
+                                            <span style="font-size:0.77rem;color:#0284c7;font-weight:700;">👨‍⚕️ Prof. Dr. Selim Karahan</span>
+                                        </td>
+                                        <td><span class="crm-badge st-completed">Discharged / Follow-up</span></td>
+                                        <td>
+                                            <strong>€9.100</strong><br>
+                                            <span style="font-size:0.75rem;color:#059669;font-weight:700;">✓ €9.100</span>
+                                        </td>
+                                        <td>
+                                            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                                                <button type="button" class="crm-btn crm-btn-emerald crm-btn-sm" onclick="openPatientNotes(4)">💬 WhatsApp</button>
+                                                <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openProformaQuote(4)">📄 Quote</button>
+                                                <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openPaymentPrompt(4)">💶</button>
+                                                <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openPatientFormModal(4)">✏️</button>
+                                                <button type="button" class="crm-btn crm-btn-danger crm-btn-sm" onclick="deleteCrmPatient(4)">🗑️</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                                                    <tr data-stage="proposal" data-doctor="Op. Dr. Murat Demirtaş">
+                                        <td><strong>PHD-CRM-1043</strong><br><span style="font-size:0.74rem;color:#64748b;">BAE (Dubai)</span></td>
+                                        <td>
+                                            <strong>Fatima Al-Mansoor</strong><br>
+                                            <span style="font-size:0.76rem;color:#64748b;">📞 +971 50 612 8840<br>✉️ f.mansoor@example.ae</span>
+                                        </td>
+                                        <td>
+                                            <strong>3B Navigasyonlu Skolyoz ve Omurga Cerrahisi</strong><br>
+                                            <span style="font-size:0.77rem;color:#0284c7;font-weight:700;">👨‍⚕️ Op. Dr. Murat Demirtaş</span>
+                                        </td>
+                                        <td><span class="crm-badge st-proposal">Quote Sent</span></td>
+                                        <td>
+                                            <strong>€14.500</strong><br>
+                                            <span style="font-size:0.75rem;color:#059669;font-weight:700;">✓ €3.500</span>
+                                        </td>
+                                        <td>
+                                            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                                                <button type="button" class="crm-btn crm-btn-emerald crm-btn-sm" onclick="openPatientNotes(3)">💬 WhatsApp</button>
+                                                <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openProformaQuote(3)">📄 Quote</button>
+                                                <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openPaymentPrompt(3)">💶</button>
+                                                <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openPatientFormModal(3)">✏️</button>
+                                                <button type="button" class="crm-btn crm-btn-danger crm-btn-sm" onclick="deleteCrmPatient(3)">🗑️</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                                                    <tr data-stage="travel" data-doctor="Doç. Dr. Elif Soylu">
+                                        <td><strong>PHD-CRM-1042</strong><br><span style="font-size:0.74rem;color:#64748b;">İngiltere (Londra)</span></td>
+                                        <td>
+                                            <strong>James Whitaker</strong><br>
+                                            <span style="font-size:0.76rem;color:#64748b;">📞 +44 7700 900412<br>✉️ j.whitaker@example.co.uk</span>
+                                        </td>
+                                        <td>
+                                            <strong>4K Artroskopik Ön Çapraz Bağ (ACL) + Menisküs</strong><br>
+                                            <span style="font-size:0.77rem;color:#0284c7;font-weight:700;">👨‍⚕️ Doç. Dr. Elif Soylu</span>
+                                        </td>
+                                        <td><span class="crm-badge st-travel">Flight &amp; Hotel Booked</span></td>
+                                        <td>
+                                            <strong>€5.200</strong><br>
+                                            <span style="font-size:0.75rem;color:#059669;font-weight:700;">✓ €2.000</span>
+                                        </td>
+                                        <td>
+                                            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                                                <button type="button" class="crm-btn crm-btn-emerald crm-btn-sm" onclick="openPatientNotes(2)">💬 WhatsApp</button>
+                                                <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openProformaQuote(2)">📄 Quote</button>
+                                                <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openPaymentPrompt(2)">💶</button>
+                                                <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openPatientFormModal(2)">✏️</button>
+                                                <button type="button" class="crm-btn crm-btn-danger crm-btn-sm" onclick="deleteCrmPatient(2)">🗑️</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                                                    <tr data-stage="surgery" data-doctor="Prof. Dr. Selim Karahan">
+                                        <td><strong>PHD-CRM-1041</strong><br><span style="font-size:0.74rem;color:#64748b;">Almanya (Frankfurt)</span></td>
+                                        <td>
+                                            <strong>Klaus Weber</strong><br>
+                                            <span style="font-size:0.76rem;color:#64748b;">📞 +49 151 4820 9912<br>✉️ k.weber@example.de</span>
+                                        </td>
+                                        <td>
+                                            <strong>Robotik Total Diz Protezi (MAKOplasty)</strong><br>
+                                            <span style="font-size:0.77rem;color:#0284c7;font-weight:700;">👨‍⚕️ Prof. Dr. Selim Karahan</span>
+                                        </td>
+                                        <td><span class="crm-badge st-surgery">In Surgery / Inpatient</span></td>
+                                        <td>
+                                            <strong>€8.400</strong><br>
+                                            <span style="font-size:0.75rem;color:#059669;font-weight:700;">✓ €8.400</span>
+                                        </td>
+                                        <td>
+                                            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                                                <button type="button" class="crm-btn crm-btn-emerald crm-btn-sm" onclick="openPatientNotes(1)">💬 WhatsApp</button>
+                                                <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openProformaQuote(1)">📄 Quote</button>
+                                                <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openPaymentPrompt(1)">💶</button>
+                                                <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openPatientFormModal(1)">✏️</button>
+                                                <button type="button" class="crm-btn crm-btn-danger crm-btn-sm" onclick="deleteCrmPatient(1)">🗑️</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 MODULE 3: DRAG & DROP KANBAN PIPELINE
+                 ========================================================= -->
+            <section class="crm-tab-pane" id="tab-pipeline">
+                <div style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                    <div>
+                        <h2 style="margin:0;font-size:1.15rem;color:#071e3d;">3. Drag & Drop Health Tourism Kanban Pipeline</h2>
+                        <span style="font-size:0.82rem;color:#64748b;">Drag any patient card with your mouse and drop it into another stage column (or use the stage dropdown).</span>
+                    </div>
+                </div>
+
+                <div class="crm-kanban">
+                                            <div class="crm-k-col" data-stage="lead" ondragover="onKanbanDragOver(event)" ondragleave="onKanbanDragLeave(event)" ondrop="onKanbanDrop(event, 'lead')">
+                            <div class="crm-k-head">
+                                <div class="crm-k-head-top">
+                                    <span>New Lead / MRI Review</span>
+                                    <span class="crm-k-count">2</span>
+                                </div>
+                                <div class="crm-k-sub">💶 Toplam: €8.900</div>
+                            </div>
+                                                            <div class="crm-k-card" draggable="true" ondragstart="onKanbanDragStart(event, 7)" id="kcard-7">
+                                    <div style="display:flex;justify-content:space-between;font-size:0.71rem;font-weight:800;color:#0284c7;margin-bottom:3px;">
+                                        <span>PHD-CRM-1047</span>
+                                        <span>🌍 İtalya </span>
+                                    </div>
+                                    <h4>Marco Rossi</h4>
+                                    <div class="crm-k-meta">
+                                        🦴 Omuz Rotator Manşet 4K Artroskopi + PRP<br>
+                                        👨‍⚕️ Doç. Dr. Elif Soylu<br>
+                                        📅 2027-01-09                                    </div>
+                                    <div style="display:flex;gap:5px;margin-bottom:7px;">
+                                        <button type="button" class="crm-btn crm-btn-emerald crm-btn-sm" style="padding:3px 7px;font-size:0.71rem;" onclick="openPatientNotes(7)">💬 WhatsApp</button>
+                                        <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" style="padding:3px 7px;font-size:0.71rem;" onclick="openProformaQuote(7)">📄 Teklif</button>
+                                    </div>
+                                    <div class="crm-k-foot">
+                                        <strong style="font-size:0.83rem;color:#071e3d;">€4.600</strong>
+                                        <select onchange="updatePatientStage(7, this.value)" aria-label="Stage">
+                                                                                            <option value="lead"  selected='selected'>New Lead / MRI Review</option>
+                                                                                            <option value="proposal" >Quote Sent</option>
+                                                                                            <option value="travel" >Flight &amp; Hotel Booked</option>
+                                                                                            <option value="surgery" >In Surgery / Inpatient</option>
+                                                                                            <option value="completed" >Discharged / Follow-up</option>
+                                                                                    </select>
+                                    </div>
+                                </div>
+                                                            <div class="crm-k-card" draggable="true" ondragstart="onKanbanDragStart(event, 5)" id="kcard-5">
+                                    <div style="display:flex;justify-content:space-between;font-size:0.71rem;font-weight:800;color:#0284c7;margin-bottom:3px;">
+                                        <span>PHD-CRM-1045</span>
+                                        <span>🌍 Hollanda </span>
+                                    </div>
+                                    <h4>Hendrik Van Dijk</h4>
+                                    <div class="crm-k-meta">
+                                        🦴 El Bileği Mikrocerrahi &amp; Sinir Rekonstrüksiyonu<br>
+                                        👨‍⚕️ Op. Dr. Zeynep Aksoy<br>
+                                        📅 2027-01-05                                    </div>
+                                    <div style="display:flex;gap:5px;margin-bottom:7px;">
+                                        <button type="button" class="crm-btn crm-btn-emerald crm-btn-sm" style="padding:3px 7px;font-size:0.71rem;" onclick="openPatientNotes(5)">💬 WhatsApp</button>
+                                        <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" style="padding:3px 7px;font-size:0.71rem;" onclick="openProformaQuote(5)">📄 Teklif</button>
+                                    </div>
+                                    <div class="crm-k-foot">
+                                        <strong style="font-size:0.83rem;color:#071e3d;">€4.300</strong>
+                                        <select onchange="updatePatientStage(5, this.value)" aria-label="Stage">
+                                                                                            <option value="lead"  selected='selected'>New Lead / MRI Review</option>
+                                                                                            <option value="proposal" >Quote Sent</option>
+                                                                                            <option value="travel" >Flight &amp; Hotel Booked</option>
+                                                                                            <option value="surgery" >In Surgery / Inpatient</option>
+                                                                                            <option value="completed" >Discharged / Follow-up</option>
+                                                                                    </select>
+                                    </div>
+                                </div>
+                                                    </div>
+                                            <div class="crm-k-col" data-stage="proposal" ondragover="onKanbanDragOver(event)" ondragleave="onKanbanDragLeave(event)" ondrop="onKanbanDrop(event, 'proposal')">
+                            <div class="crm-k-head">
+                                <div class="crm-k-head-top">
+                                    <span>Quote Sent</span>
+                                    <span class="crm-k-count">1</span>
+                                </div>
+                                <div class="crm-k-sub">💶 Toplam: €14.500</div>
+                            </div>
+                                                            <div class="crm-k-card" draggable="true" ondragstart="onKanbanDragStart(event, 3)" id="kcard-3">
+                                    <div style="display:flex;justify-content:space-between;font-size:0.71rem;font-weight:800;color:#0284c7;margin-bottom:3px;">
+                                        <span>PHD-CRM-1043</span>
+                                        <span>🌍 BAE </span>
+                                    </div>
+                                    <h4>Fatima Al-Mansoor</h4>
+                                    <div class="crm-k-meta">
+                                        🦴 3B Navigasyonlu Skolyoz ve Omurga Cerrahisi<br>
+                                        👨‍⚕️ Op. Dr. Murat Demirtaş<br>
+                                        📅 2026-12-27                                    </div>
+                                    <div style="display:flex;gap:5px;margin-bottom:7px;">
+                                        <button type="button" class="crm-btn crm-btn-emerald crm-btn-sm" style="padding:3px 7px;font-size:0.71rem;" onclick="openPatientNotes(3)">💬 WhatsApp</button>
+                                        <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" style="padding:3px 7px;font-size:0.71rem;" onclick="openProformaQuote(3)">📄 Teklif</button>
+                                    </div>
+                                    <div class="crm-k-foot">
+                                        <strong style="font-size:0.83rem;color:#071e3d;">€14.500</strong>
+                                        <select onchange="updatePatientStage(3, this.value)" aria-label="Stage">
+                                                                                            <option value="lead" >New Lead / MRI Review</option>
+                                                                                            <option value="proposal"  selected='selected'>Quote Sent</option>
+                                                                                            <option value="travel" >Flight &amp; Hotel Booked</option>
+                                                                                            <option value="surgery" >In Surgery / Inpatient</option>
+                                                                                            <option value="completed" >Discharged / Follow-up</option>
+                                                                                    </select>
+                                    </div>
+                                </div>
+                                                    </div>
+                                            <div class="crm-k-col" data-stage="travel" ondragover="onKanbanDragOver(event)" ondragleave="onKanbanDragLeave(event)" ondrop="onKanbanDrop(event, 'travel')">
+                            <div class="crm-k-head">
+                                <div class="crm-k-head-top">
+                                    <span>Flight &amp; Hotel Booked</span>
+                                    <span class="crm-k-count">2</span>
+                                </div>
+                                <div class="crm-k-sub">💶 Toplam: €12.000</div>
+                            </div>
+                                                            <div class="crm-k-card" draggable="true" ondragstart="onKanbanDragStart(event, 6)" id="kcard-6">
+                                    <div style="display:flex;justify-content:space-between;font-size:0.71rem;font-weight:800;color:#0284c7;margin-bottom:3px;">
+                                        <span>PHD-CRM-1046</span>
+                                        <span>🌍 Bulgaristan </span>
+                                    </div>
+                                    <h4>Elena Petrova</h4>
+                                    <div class="crm-k-meta">
+                                        🦴 Unikondiler (Yarım) Robotik Diz Protezi<br>
+                                        👨‍⚕️ Prof. Dr. Selim Karahan<br>
+                                        📅 2026-12-23                                    </div>
+                                    <div style="display:flex;gap:5px;margin-bottom:7px;">
+                                        <button type="button" class="crm-btn crm-btn-emerald crm-btn-sm" style="padding:3px 7px;font-size:0.71rem;" onclick="openPatientNotes(6)">💬 WhatsApp</button>
+                                        <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" style="padding:3px 7px;font-size:0.71rem;" onclick="openProformaQuote(6)">📄 Teklif</button>
+                                    </div>
+                                    <div class="crm-k-foot">
+                                        <strong style="font-size:0.83rem;color:#071e3d;">€6.800</strong>
+                                        <select onchange="updatePatientStage(6, this.value)" aria-label="Stage">
+                                                                                            <option value="lead" >New Lead / MRI Review</option>
+                                                                                            <option value="proposal" >Quote Sent</option>
+                                                                                            <option value="travel"  selected='selected'>Flight &amp; Hotel Booked</option>
+                                                                                            <option value="surgery" >In Surgery / Inpatient</option>
+                                                                                            <option value="completed" >Discharged / Follow-up</option>
+                                                                                    </select>
+                                    </div>
+                                </div>
+                                                            <div class="crm-k-card" draggable="true" ondragstart="onKanbanDragStart(event, 2)" id="kcard-2">
+                                    <div style="display:flex;justify-content:space-between;font-size:0.71rem;font-weight:800;color:#0284c7;margin-bottom:3px;">
+                                        <span>PHD-CRM-1042</span>
+                                        <span>🌍 İngiltere </span>
+                                    </div>
+                                    <h4>James Whitaker</h4>
+                                    <div class="crm-k-meta">
+                                        🦴 4K Artroskopik Ön Çapraz Bağ (ACL) + Menisküs<br>
+                                        👨‍⚕️ Doç. Dr. Elif Soylu<br>
+                                        📅 2026-12-21                                    </div>
+                                    <div style="display:flex;gap:5px;margin-bottom:7px;">
+                                        <button type="button" class="crm-btn crm-btn-emerald crm-btn-sm" style="padding:3px 7px;font-size:0.71rem;" onclick="openPatientNotes(2)">💬 WhatsApp</button>
+                                        <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" style="padding:3px 7px;font-size:0.71rem;" onclick="openProformaQuote(2)">📄 Teklif</button>
+                                    </div>
+                                    <div class="crm-k-foot">
+                                        <strong style="font-size:0.83rem;color:#071e3d;">€5.200</strong>
+                                        <select onchange="updatePatientStage(2, this.value)" aria-label="Stage">
+                                                                                            <option value="lead" >New Lead / MRI Review</option>
+                                                                                            <option value="proposal" >Quote Sent</option>
+                                                                                            <option value="travel"  selected='selected'>Flight &amp; Hotel Booked</option>
+                                                                                            <option value="surgery" >In Surgery / Inpatient</option>
+                                                                                            <option value="completed" >Discharged / Follow-up</option>
+                                                                                    </select>
+                                    </div>
+                                </div>
+                                                    </div>
+                                            <div class="crm-k-col" data-stage="surgery" ondragover="onKanbanDragOver(event)" ondragleave="onKanbanDragLeave(event)" ondrop="onKanbanDrop(event, 'surgery')">
+                            <div class="crm-k-head">
+                                <div class="crm-k-head-top">
+                                    <span>In Surgery / Inpatient</span>
+                                    <span class="crm-k-count">1</span>
+                                </div>
+                                <div class="crm-k-sub">💶 Toplam: €8.400</div>
+                            </div>
+                                                            <div class="crm-k-card" draggable="true" ondragstart="onKanbanDragStart(event, 1)" id="kcard-1">
+                                    <div style="display:flex;justify-content:space-between;font-size:0.71rem;font-weight:800;color:#0284c7;margin-bottom:3px;">
+                                        <span>PHD-CRM-1041</span>
+                                        <span>🌍 Almanya </span>
+                                    </div>
+                                    <h4>Klaus Weber</h4>
+                                    <div class="crm-k-meta">
+                                        🦴 Robotik Total Diz Protezi (MAKOplasty)<br>
+                                        👨‍⚕️ Prof. Dr. Selim Karahan<br>
+                                        📅 2026-12-18                                    </div>
+                                    <div style="display:flex;gap:5px;margin-bottom:7px;">
+                                        <button type="button" class="crm-btn crm-btn-emerald crm-btn-sm" style="padding:3px 7px;font-size:0.71rem;" onclick="openPatientNotes(1)">💬 WhatsApp</button>
+                                        <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" style="padding:3px 7px;font-size:0.71rem;" onclick="openProformaQuote(1)">📄 Teklif</button>
+                                    </div>
+                                    <div class="crm-k-foot">
+                                        <strong style="font-size:0.83rem;color:#071e3d;">€8.400</strong>
+                                        <select onchange="updatePatientStage(1, this.value)" aria-label="Stage">
+                                                                                            <option value="lead" >New Lead / MRI Review</option>
+                                                                                            <option value="proposal" >Quote Sent</option>
+                                                                                            <option value="travel" >Flight &amp; Hotel Booked</option>
+                                                                                            <option value="surgery"  selected='selected'>In Surgery / Inpatient</option>
+                                                                                            <option value="completed" >Discharged / Follow-up</option>
+                                                                                    </select>
+                                    </div>
+                                </div>
+                                                    </div>
+                                            <div class="crm-k-col" data-stage="completed" ondragover="onKanbanDragOver(event)" ondragleave="onKanbanDragLeave(event)" ondrop="onKanbanDrop(event, 'completed')">
+                            <div class="crm-k-head">
+                                <div class="crm-k-head-top">
+                                    <span>Discharged / Follow-up</span>
+                                    <span class="crm-k-count">1</span>
+                                </div>
+                                <div class="crm-k-sub">💶 Toplam: €9.100</div>
+                            </div>
+                                                            <div class="crm-k-card" draggable="true" ondragstart="onKanbanDragStart(event, 4)" id="kcard-4">
+                                    <div style="display:flex;justify-content:space-between;font-size:0.71rem;font-weight:800;color:#0284c7;margin-bottom:3px;">
+                                        <span>PHD-CRM-1044</span>
+                                        <span>🌍 Fransa </span>
+                                    </div>
+                                    <h4>Sophie Laurent</h4>
+                                    <div class="crm-k-meta">
+                                        🦴 Robotik Total Kalça Protezi + AlterG Rehabilitasyon<br>
+                                        👨‍⚕️ Prof. Dr. Selim Karahan<br>
+                                        📅 2026-12-06                                    </div>
+                                    <div style="display:flex;gap:5px;margin-bottom:7px;">
+                                        <button type="button" class="crm-btn crm-btn-emerald crm-btn-sm" style="padding:3px 7px;font-size:0.71rem;" onclick="openPatientNotes(4)">💬 WhatsApp</button>
+                                        <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" style="padding:3px 7px;font-size:0.71rem;" onclick="openProformaQuote(4)">📄 Teklif</button>
+                                    </div>
+                                    <div class="crm-k-foot">
+                                        <strong style="font-size:0.83rem;color:#071e3d;">€9.100</strong>
+                                        <select onchange="updatePatientStage(4, this.value)" aria-label="Stage">
+                                                                                            <option value="lead" >New Lead / MRI Review</option>
+                                                                                            <option value="proposal" >Quote Sent</option>
+                                                                                            <option value="travel" >Flight &amp; Hotel Booked</option>
+                                                                                            <option value="surgery" >In Surgery / Inpatient</option>
+                                                                                            <option value="completed"  selected='selected'>Discharged / Follow-up</option>
+                                                                                    </select>
+                                    </div>
+                                </div>
+                                                    </div>
+                                    </div>
+            </section>
+
+            <!-- =========================================================
+                 MODULE 4: VISUAL CALENDAR GRID + STAFF TASKS + FLIGHT/HOTEL/VIP
+                 ========================================================= -->
+            <section class="crm-tab-pane" id="tab-logistics">
+                <div class="crm-grid-2">
+                    <!-- Visual Monthly Surgery & Flight Calendar (December 2026) -->
+                    <div class="crm-panel" style="margin-bottom:0;">
+                        <div class="crm-panel-head">
+                            <h2>📅 December 2026 — Surgery & Flight Arrival Calendar</h2>
+                            <span class="crm-badge st-lead">Click patient chip for dossier</span>
+                        </div>
+                        <div class="crm-cal-grid">
+                            <div class="crm-cal-dow">Mon</div><div class="crm-cal-dow">Tue</div><div class="crm-cal-dow">Wed</div><div class="crm-cal-dow">Thu</div><div class="crm-cal-dow">Fri</div><div class="crm-cal-dow">Sat</div><div class="crm-cal-dow">Sun</div><div class="crm-cal-day" style="opacity:0.35;"></div><div class="crm-cal-day "><span class="crm-cal-num">1</span></div><div class="crm-cal-day "><span class="crm-cal-num">2</span></div><div class="crm-cal-day "><span class="crm-cal-num">3</span></div><div class="crm-cal-day "><span class="crm-cal-num">4</span></div><div class="crm-cal-day "><span class="crm-cal-num">5</span></div><div class="crm-cal-day has-event"><span class="crm-cal-num">6</span><span class="crm-cal-chip" onclick="openPatientNotes(4)" title="Robotik Total Kalça Protezi + AlterG Rehabilitasyon - TK1827 IST → CDG (Dönüş Yapıldı)">🦴 Sophie Laurent</span></div><div class="crm-cal-day "><span class="crm-cal-num">7</span></div><div class="crm-cal-day "><span class="crm-cal-num">8</span></div><div class="crm-cal-day "><span class="crm-cal-num">9</span></div><div class="crm-cal-day "><span class="crm-cal-num">10</span></div><div class="crm-cal-day "><span class="crm-cal-num">11</span></div><div class="crm-cal-day "><span class="crm-cal-num">12</span></div><div class="crm-cal-day "><span class="crm-cal-num">13</span></div><div class="crm-cal-day "><span class="crm-cal-num">14</span></div><div class="crm-cal-day "><span class="crm-cal-num">15</span></div><div class="crm-cal-day "><span class="crm-cal-num">16</span></div><div class="crm-cal-day "><span class="crm-cal-num">17</span></div><div class="crm-cal-day has-event"><span class="crm-cal-num">18</span><span class="crm-cal-chip" onclick="openPatientNotes(1)" title="Robotik Total Diz Protezi (MAKOplasty) - TK1588 FRA → IST (14:20)">🦴 Klaus Weber</span></div><div class="crm-cal-day "><span class="crm-cal-num">19</span></div><div class="crm-cal-day "><span class="crm-cal-num">20</span></div><div class="crm-cal-day has-event"><span class="crm-cal-num">21</span><span class="crm-cal-chip" onclick="openPatientNotes(2)" title="4K Artroskopik Ön Çapraz Bağ (ACL) + Menisküs - BA676 LHR → IST (16:05)">🦴 James Whitaker</span></div><div class="crm-cal-day "><span class="crm-cal-num">22</span></div><div class="crm-cal-day has-event"><span class="crm-cal-num">23</span><span class="crm-cal-chip" onclick="openPatientNotes(6)" title="Unikondiler (Yarım) Robotik Diz Protezi - TK1028 SOF → IST (11:10)">🦴 Elena Petrova</span></div><div class="crm-cal-day "><span class="crm-cal-num">24</span></div><div class="crm-cal-day "><span class="crm-cal-num">25</span></div><div class="crm-cal-day "><span class="crm-cal-num">26</span></div><div class="crm-cal-day has-event"><span class="crm-cal-num">27</span><span class="crm-cal-chip" onclick="openPatientNotes(3)" title="3B Navigasyonlu Skolyoz ve Omurga Cerrahisi - EK123 DXB → IST (Bekleniyor)">🦴 Fatima Al-Mansoor</span></div><div class="crm-cal-day "><span class="crm-cal-num">28</span></div><div class="crm-cal-day "><span class="crm-cal-num">29</span></div><div class="crm-cal-day "><span class="crm-cal-num">30</span></div><div class="crm-cal-day "><span class="crm-cal-num">31</span></div>                        </div>
+                    </div>
+
+                    <!-- Staff & Coordinator Tasks Manager -->
+                    <div class="crm-panel" style="margin-bottom:0;">
+                        <div class="crm-panel-head">
+                            <h2>✅ Staff & Coordinator Task Checklist</h2>
+                        </div>
+                        <form onsubmit="submitNewCrmTask(event)" style="display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;">
+                            <input type="text" id="newTaskTitle" required placeholder="New transfer / translator / OR task..." style="flex:1;min-width:170px;padding:8px 11px;border:1.5px solid #cbd5e1;border-radius:9px;font-family:inherit;font-size:0.83rem;">
+                            <select id="newTaskAssignee" style="padding:8px;border:1.5px solid #cbd5e1;border-radius:9px;font-family:inherit;font-size:0.82rem;">
+                                <option>VIP Transfer &amp; Uçuş Ekibi</option>
+                                <option>Ortopedi Vaka Hemşiresi</option>
+                                <option>Tercüman &amp; Karşılama</option>
+                                <option>Turquality Teşvik Uzmanı</option>
+                            </select>
+                            <button type="submit" class="crm-btn crm-btn-primary crm-btn-sm">+ Assign</button>
+                        </form>
+
+                        <div style="max-height:380px;overflow-y:auto;overflow-x:hidden;">
+                                                            <div class="crm-task-item ">
+                                    <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;flex:1;">
+                                        <input type="checkbox"  onchange="toggleCrmTask(5, this.checked)" style="margin-top:3px;transform:scale(1.2);">
+                                        <div>
+                                            <div class="crm-task-title" style="font-weight:700;font-size:0.84rem;color:#0f172a;">Flead / Meta Avrupa Kampanyası (Almanya &amp; İngiltere) aylık reklam harcama teşvik raporu</div>
+                                            <div style="font-size:0.74rem;color:#64748b;margin-top:3px;">👤 Dijital Pazarlama &amp; CRM Ekibi • 📅 2026-12-25</div>
+                                        </div>
+                                    </label>
+                                    <span class="crm-badge st-lead">LOW</span>
+                                </div>
+                                                            <div class="crm-task-item ">
+                                    <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;flex:1;">
+                                        <input type="checkbox"  onchange="toggleCrmTask(3, this.checked)" style="margin-top:3px;transform:scale(1.2);">
+                                        <div>
+                                            <div class="crm-task-title" style="font-weight:700;font-size:0.84rem;color:#0f172a;">Fatima Al-Mansoor (Dubai) Arapça tercüman ataması ve Ritz-Carlton refakatçi süiti konfirmasyonu</div>
+                                            <div style="font-size:0.74rem;color:#64748b;margin-top:3px;">👤 Arapça Hasta Koordinatörü • 📅 2026-12-22</div>
+                                        </div>
+                                    </label>
+                                    <span class="crm-badge st-proposal">MEDIUM</span>
+                                </div>
+                                                            <div class="crm-task-item ">
+                                    <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;flex:1;">
+                                        <input type="checkbox"  onchange="toggleCrmTask(2, this.checked)" style="margin-top:3px;transform:scale(1.2);">
+                                        <div>
+                                            <div class="crm-task-title" style="font-weight:700;font-size:0.84rem;color:#0f172a;">James Whitaker 3 Tesla Diz MR görüntülerinin Doç. Dr. Elif Soylu konsey onayı ve greft hazırlığı</div>
+                                            <div style="font-size:0.74rem;color:#64748b;margin-top:3px;">👤 Ortopedi Vaka Hemşiresi • 📅 2026-12-19</div>
+                                        </div>
+                                    </label>
+                                    <span class="crm-badge pay-pending">HIGH</span>
+                                </div>
+                                                            <div class="crm-task-item ">
+                                    <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;flex:1;">
+                                        <input type="checkbox"  onchange="toggleCrmTask(1, this.checked)" style="margin-top:3px;transform:scale(1.2);">
+                                        <div>
+                                            <div class="crm-task-title" style="font-weight:700;font-size:0.84rem;color:#0f172a;">Klaus Weber (TK1588 FRA→IST 14:20) VIP Mercedes Vito Havalimanı Karşılama &amp; Tercüman Teyidi</div>
+                                            <div style="font-size:0.74rem;color:#64748b;margin-top:3px;">👤 VIP Transfer &amp; Uçuş Ekibi • 📅 2026-12-17</div>
+                                        </div>
+                                    </label>
+                                    <span class="crm-badge pay-pending">HIGH</span>
+                                </div>
+                                                            <div class="crm-task-item done">
+                                    <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;flex:1;">
+                                        <input type="checkbox"  checked='checked' onchange="toggleCrmTask(4, this.checked)" style="margin-top:3px;transform:scale(1.2);">
+                                        <div>
+                                            <div class="crm-task-title" style="font-weight:700;font-size:0.84rem;color:#0f172a;">Sophie Laurent (Paris) uçuş bileti faturasının 5448/10962 Hasta Yol Desteği teşvik sistemine girişi</div>
+                                            <div style="font-size:0.74rem;color:#64748b;margin-top:3px;">👤 Turquality &amp; Teşvik Uzmanı • 📅 2026-12-16</div>
+                                        </div>
+                                    </label>
+                                    <span class="crm-badge st-proposal">MEDIUM</span>
+                                </div>
+                                                    </div>
+                    </div>
+                </div>
+
+                <!-- Flight Ticketing, 5★ Hotel & Live VIP Transfer Status Table -->
+                <div class="crm-panel" style="margin-top:20px;">
+                    <div class="crm-panel-head">
+                        <h2>✈️ Flight Ticketing, 5★ Hotel & Live VIP Transfer Dispatch</h2>
+                        <span class="crm-badge st-travel">IST / SAW VIP Mercedes Vito Filosu</span>
+                    </div>
+                    <div class="crm-table-wrap">
+                        <table class="crm-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Patient</th>
+                                    <th>Surgeon</th>
+                                    <th>Flight Ticketing</th>
+                                    <th>5★ Hotel</th>
+                                    <th>Live VIP Transfer Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                                                    <tr>
+                                        <td><strong>📅 2027-01-09</strong></td>
+                                        <td><strong>Marco Rossi</strong><br><span style="font-size:0.75rem;color:#64748b;">İtalya (Milano)</span></td>
+                                        <td>Doç. Dr. Elif Soylu</td>
+                                        <td><strong>✈️ TK1874 MXP → IST (Planlanıyor)</strong></td>
+                                        <td>🏨 Teklif Aşamasında</td>
+                                        <td>
+                                            <select onchange="updateTransferStatus(7, this.value)" style="padding:6px 10px;border-radius:8px;border:1.5px solid #c4b5fd;background:#f5f3ff;color:#5b21b6;font-weight:700;font-family:inherit;font-size:0.79rem;">
+                                                <option value="Teklif Bekleniyor" selected>Teklif Bekleniyor</option>
+                                                                                                    <option value="Uçuş Bileti Bekleniyor">Uçuş Bileti Bekleniyor</option>
+                                                                                                    <option value="IST Havalimanı Karşılama Onaylı">IST Havalimanı Karşılama Onaylı</option>
+                                                                                                    <option value="VIP Mercedes Vito Planlandı">VIP Mercedes Vito Planlandı</option>
+                                                                                                    <option value="VIP Transfer Onaylandı">VIP Transfer Onaylandı</option>
+                                                                                                    <option value="5★ Otele Yerleşti">5★ Otele Yerleşti</option>
+                                                                                                    <option value="Taburcu VIP Transfer Tamamlandı">Taburcu VIP Transfer Tamamlandı</option>
+                                                                                            </select>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td><strong>📅 2026-12-23</strong></td>
+                                        <td><strong>Elena Petrova</strong><br><span style="font-size:0.75rem;color:#64748b;">Bulgaristan (Sofya)</span></td>
+                                        <td>Prof. Dr. Selim Karahan</td>
+                                        <td><strong>✈️ TK1028 SOF → IST (11:10)</strong></td>
+                                        <td>🏨 Radisson Blu Şişli (5★)</td>
+                                        <td>
+                                            <select onchange="updateTransferStatus(6, this.value)" style="padding:6px 10px;border-radius:8px;border:1.5px solid #c4b5fd;background:#f5f3ff;color:#5b21b6;font-weight:700;font-family:inherit;font-size:0.79rem;">
+                                                <option value="VIP Transfer Onaylandı" selected>VIP Transfer Onaylandı</option>
+                                                                                                    <option value="Teklif Bekleniyor">Teklif Bekleniyor</option>
+                                                                                                    <option value="Uçuş Bileti Bekleniyor">Uçuş Bileti Bekleniyor</option>
+                                                                                                    <option value="IST Havalimanı Karşılama Onaylı">IST Havalimanı Karşılama Onaylı</option>
+                                                                                                    <option value="VIP Mercedes Vito Planlandı">VIP Mercedes Vito Planlandı</option>
+                                                                                                    <option value="5★ Otele Yerleşti">5★ Otele Yerleşti</option>
+                                                                                                    <option value="Taburcu VIP Transfer Tamamlandı">Taburcu VIP Transfer Tamamlandı</option>
+                                                                                            </select>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td><strong>📅 2027-01-05</strong></td>
+                                        <td><strong>Hendrik Van Dijk</strong><br><span style="font-size:0.75rem;color:#64748b;">Hollanda (Amsterdam)</span></td>
+                                        <td>Op. Dr. Zeynep Aksoy</td>
+                                        <td><strong>✈️ KL1613 AMS → IST (Planlanıyor)</strong></td>
+                                        <td>🏨 Dedeman Bostancı / Şişli</td>
+                                        <td>
+                                            <select onchange="updateTransferStatus(5, this.value)" style="padding:6px 10px;border-radius:8px;border:1.5px solid #c4b5fd;background:#f5f3ff;color:#5b21b6;font-weight:700;font-family:inherit;font-size:0.79rem;">
+                                                <option value="Ön Değerlendirme Aşamasında" selected>Ön Değerlendirme Aşamasında</option>
+                                                                                                    <option value="Teklif Bekleniyor">Teklif Bekleniyor</option>
+                                                                                                    <option value="Uçuş Bileti Bekleniyor">Uçuş Bileti Bekleniyor</option>
+                                                                                                    <option value="IST Havalimanı Karşılama Onaylı">IST Havalimanı Karşılama Onaylı</option>
+                                                                                                    <option value="VIP Mercedes Vito Planlandı">VIP Mercedes Vito Planlandı</option>
+                                                                                                    <option value="VIP Transfer Onaylandı">VIP Transfer Onaylandı</option>
+                                                                                                    <option value="5★ Otele Yerleşti">5★ Otele Yerleşti</option>
+                                                                                                    <option value="Taburcu VIP Transfer Tamamlandı">Taburcu VIP Transfer Tamamlandı</option>
+                                                                                            </select>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td><strong>📅 2026-12-06</strong></td>
+                                        <td><strong>Sophie Laurent</strong><br><span style="font-size:0.75rem;color:#64748b;">Fransa (Paris)</span></td>
+                                        <td>Prof. Dr. Selim Karahan</td>
+                                        <td><strong>✈️ TK1827 IST → CDG (Dönüş Yapıldı)</strong></td>
+                                        <td>🏨 PHD VIP Süit + Marriott Şişli</td>
+                                        <td>
+                                            <select onchange="updateTransferStatus(4, this.value)" style="padding:6px 10px;border-radius:8px;border:1.5px solid #c4b5fd;background:#f5f3ff;color:#5b21b6;font-weight:700;font-family:inherit;font-size:0.79rem;">
+                                                <option value="Taburcu VIP Transfer Tamamlandı" selected>Taburcu VIP Transfer Tamamlandı</option>
+                                                                                                    <option value="Teklif Bekleniyor">Teklif Bekleniyor</option>
+                                                                                                    <option value="Uçuş Bileti Bekleniyor">Uçuş Bileti Bekleniyor</option>
+                                                                                                    <option value="IST Havalimanı Karşılama Onaylı">IST Havalimanı Karşılama Onaylı</option>
+                                                                                                    <option value="VIP Mercedes Vito Planlandı">VIP Mercedes Vito Planlandı</option>
+                                                                                                    <option value="VIP Transfer Onaylandı">VIP Transfer Onaylandı</option>
+                                                                                                    <option value="5★ Otele Yerleşti">5★ Otele Yerleşti</option>
+                                                                                            </select>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td><strong>📅 2026-12-27</strong></td>
+                                        <td><strong>Fatima Al-Mansoor</strong><br><span style="font-size:0.75rem;color:#64748b;">BAE (Dubai)</span></td>
+                                        <td>Op. Dr. Murat Demirtaş</td>
+                                        <td><strong>✈️ EK123 DXB → IST (Bekleniyor)</strong></td>
+                                        <td>🏨 Ritz-Carlton İstanbul (VIP Süit)</td>
+                                        <td>
+                                            <select onchange="updateTransferStatus(3, this.value)" style="padding:6px 10px;border-radius:8px;border:1.5px solid #c4b5fd;background:#f5f3ff;color:#5b21b6;font-weight:700;font-family:inherit;font-size:0.79rem;">
+                                                <option value="Uçuş Bileti Bekleniyor" selected>Uçuş Bileti Bekleniyor</option>
+                                                                                                    <option value="Teklif Bekleniyor">Teklif Bekleniyor</option>
+                                                                                                    <option value="IST Havalimanı Karşılama Onaylı">IST Havalimanı Karşılama Onaylı</option>
+                                                                                                    <option value="VIP Mercedes Vito Planlandı">VIP Mercedes Vito Planlandı</option>
+                                                                                                    <option value="VIP Transfer Onaylandı">VIP Transfer Onaylandı</option>
+                                                                                                    <option value="5★ Otele Yerleşti">5★ Otele Yerleşti</option>
+                                                                                                    <option value="Taburcu VIP Transfer Tamamlandı">Taburcu VIP Transfer Tamamlandı</option>
+                                                                                            </select>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td><strong>📅 2026-12-21</strong></td>
+                                        <td><strong>James Whitaker</strong><br><span style="font-size:0.75rem;color:#64748b;">İngiltere (Londra)</span></td>
+                                        <td>Doç. Dr. Elif Soylu</td>
+                                        <td><strong>✈️ BA676 LHR → IST (16:05)</strong></td>
+                                        <td>🏨 Hilton İstanbul Bomonti (5★)</td>
+                                        <td>
+                                            <select onchange="updateTransferStatus(2, this.value)" style="padding:6px 10px;border-radius:8px;border:1.5px solid #c4b5fd;background:#f5f3ff;color:#5b21b6;font-weight:700;font-family:inherit;font-size:0.79rem;">
+                                                <option value="IST Havalimanı Karşılama Onaylı" selected>IST Havalimanı Karşılama Onaylı</option>
+                                                                                                    <option value="Teklif Bekleniyor">Teklif Bekleniyor</option>
+                                                                                                    <option value="Uçuş Bileti Bekleniyor">Uçuş Bileti Bekleniyor</option>
+                                                                                                    <option value="VIP Mercedes Vito Planlandı">VIP Mercedes Vito Planlandı</option>
+                                                                                                    <option value="VIP Transfer Onaylandı">VIP Transfer Onaylandı</option>
+                                                                                                    <option value="5★ Otele Yerleşti">5★ Otele Yerleşti</option>
+                                                                                                    <option value="Taburcu VIP Transfer Tamamlandı">Taburcu VIP Transfer Tamamlandı</option>
+                                                                                            </select>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td><strong>📅 2026-12-18</strong></td>
+                                        <td><strong>Klaus Weber</strong><br><span style="font-size:0.75rem;color:#64748b;">Almanya (Frankfurt)</span></td>
+                                        <td>Prof. Dr. Selim Karahan</td>
+                                        <td><strong>✈️ TK1588 FRA → IST (14:20)</strong></td>
+                                        <td>🏨 Fairmont Quasar Şişli (5★ VIP)</td>
+                                        <td>
+                                            <select onchange="updateTransferStatus(1, this.value)" style="padding:6px 10px;border-radius:8px;border:1.5px solid #c4b5fd;background:#f5f3ff;color:#5b21b6;font-weight:700;font-family:inherit;font-size:0.79rem;">
+                                                <option value="VIP Mercedes Vito Planlandı" selected>VIP Mercedes Vito Planlandı</option>
+                                                                                                    <option value="Teklif Bekleniyor">Teklif Bekleniyor</option>
+                                                                                                    <option value="Uçuş Bileti Bekleniyor">Uçuş Bileti Bekleniyor</option>
+                                                                                                    <option value="IST Havalimanı Karşılama Onaylı">IST Havalimanı Karşılama Onaylı</option>
+                                                                                                    <option value="VIP Transfer Onaylandı">VIP Transfer Onaylandı</option>
+                                                                                                    <option value="5★ Otele Yerleşti">5★ Otele Yerleşti</option>
+                                                                                                    <option value="Taburcu VIP Transfer Tamamlandı">Taburcu VIP Transfer Tamamlandı</option>
+                                                                                            </select>
+                                        </td>
+                                    </tr>
+                                                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 MODULE 5: PAYMENTS, REFERRAL COMMISSIONS & LIVE TURQUALITY CALCULATOR
+                 ========================================================= -->
+            <section class="crm-tab-pane" id="tab-analytics">
+                <div class="crm-kpis" style="grid-template-columns:repeat(3,1fr);">
+                    <div class="crm-kpi">
+                        <div class="crm-kpi-label"><span>Patient Road Support (5448/10962)</span><span>✈️</span></div>
+                        <div class="crm-kpi-val">25.000.000 ₺</div>
+                        <div class="crm-kpi-sub">50%-60% Flight Ticket Grant</div>
+                    </div>
+                    <div class="crm-kpi">
+                        <div class="crm-kpi-label"><span>Global Advertising Grant</span><span>📣</span></div>
+                        <div class="crm-kpi-val">25.000.000 ₺</div>
+                        <div class="crm-kpi-sub">Flead / Meta / Google Ads Grant</div>
+                    </div>
+                    <div class="crm-kpi">
+                        <div class="crm-kpi-label"><span>Turquality & Sustainability</span><span>🌍</span></div>
+                        <div class="crm-kpi-val">20.000.000 ₺ (%50)</div>
+                        <div class="crm-kpi-sub">5-Year Annual $200,000 Program</div>
+                    </div>
+                </div>
+
+                <!-- Interactive Turquality & State Grant Simulator -->
+                <div class="crm-panel">
+                    <div class="crm-panel-head">
+                        <h2>🧮 Interactive Turquality & Ministry Health Tourism Grant Calculator (5448 → 10962)</h2>
+                        <span class="crm-badge st-completed">PHD Teknoloji Sürdürülebilirlik Ekibi</span>
+                    </div>
+                    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:end;">
+                        <div class="crm-field">
+                            <label>Patient Flight Tickets (€)</label>
+                            <input type="number" id="calcFlightEur" value="8400" oninput="recalcTurquality()">
+                        </div>
+                        <div class="crm-field">
+                            <label>Foreign Digital Ads Spend (€)</label>
+                            <input type="number" id="calcAdsEur" value="18000" oninput="recalcTurquality()">
+                        </div>
+                        <div class="crm-field">
+                            <label>JCI / Sustainability Cost (€)</label>
+                            <input type="number" id="calcSustEur" value="12000" oninput="recalcTurquality()">
+                        </div>
+                        <div style="background:#ecfdf5;border:1.5px solid #10b981;border-radius:12px;padding:12px 16px;">
+                            <div style="font-size:0.74rem;font-weight:800;color:#047857;text-transform:uppercase;">Estimated Ministry Grant Refund</div>
+                            <div id="calcGrantResult" style="font-size:1.45rem;font-weight:800;color:#065f46;">€20.040</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Ledger & Referral Commission System -->
+                <div class="crm-panel">
+                    <div class="crm-panel-head">
+                        <h2>💶 5. Patient Payment Ledger & Referral Commission System</h2>
+                        <a class="crm-btn crm-btn-ghost crm-btn-sm" href="#export-csv" data-static-csv="1">📥 Download Financial CSV</a>
+                    </div>
+                    <div class="crm-table-wrap">
+                        <table class="crm-table">
+                            <thead>
+                                <tr>
+                                    <th>Patient</th>
+                                    <th>Referral Partner & Commission (10%)</th>
+                                    <th>Package (€)</th>
+                                    <th>Collected (€)</th>
+                                    <th>Remaining (€)</th>
+                                    <th>Status & Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                                                    <tr>
+                                        <td><strong>Marco Rossi</strong><br><span style="font-size:0.74rem;color:#64748b;">PHD-CRM-1047</span></td>
+                                        <td>
+                                            🔗 Instagram / Meta Sağlık Turizmi Kampanyası                                                                                    </td>
+                                        <td><strong>€4.600</strong></td>
+                                        <td style="color:#059669;font-weight:700;">€0</td>
+                                        <td style="color:#b91c1c;font-weight:700;">€4.600</td>
+                                        <td style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                                            <span class="crm-badge pay-pending">Pending</span>
+                                                                                            <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openPaymentPrompt(7)">+ € Tahsilat</button>
+                                                                                        <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openProformaQuote(7)">📄 Fatura/Teklif</button>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td><strong>Elena Petrova</strong><br><span style="font-size:0.74rem;color:#64748b;">PHD-CRM-1046</span></td>
+                                        <td>
+                                            🔗 Balkan Medikal Acente Referansı                                                                                            <br><span style="font-size:0.74rem;color:#6d28d9;font-weight:700;">★ Referans Primi (%10): €680</span>
+                                                                                    </td>
+                                        <td><strong>€6.800</strong></td>
+                                        <td style="color:#059669;font-weight:700;">€6.800</td>
+                                        <td style="color:#b91c1c;font-weight:700;">€0</td>
+                                        <td style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                                            <span class="crm-badge pay-paid">Paid in Full</span>
+                                                                                        <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openProformaQuote(6)">📄 Fatura/Teklif</button>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td><strong>Hendrik Van Dijk</strong><br><span style="font-size:0.74rem;color:#64748b;">PHD-CRM-1045</span></td>
+                                        <td>
+                                            🔗 rightchoiceturkiye.com Online Form                                                                                    </td>
+                                        <td><strong>€4.300</strong></td>
+                                        <td style="color:#059669;font-weight:700;">€0</td>
+                                        <td style="color:#b91c1c;font-weight:700;">€4.300</td>
+                                        <td style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                                            <span class="crm-badge pay-pending">Pending</span>
+                                                                                            <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openPaymentPrompt(5)">+ € Tahsilat</button>
+                                                                                        <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openProformaQuote(5)">📄 Fatura/Teklif</button>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td><strong>Sophie Laurent</strong><br><span style="font-size:0.74rem;color:#64748b;">PHD-CRM-1044</span></td>
+                                        <td>
+                                            🔗 Eski Hasta Referansı (Jean Moreau)                                                                                            <br><span style="font-size:0.74rem;color:#6d28d9;font-weight:700;">★ Referans Primi (%10): €910</span>
+                                                                                    </td>
+                                        <td><strong>€9.100</strong></td>
+                                        <td style="color:#059669;font-weight:700;">€9.100</td>
+                                        <td style="color:#b91c1c;font-weight:700;">€0</td>
+                                        <td style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                                            <span class="crm-badge pay-paid">Paid in Full</span>
+                                                                                        <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openProformaQuote(4)">📄 Fatura/Teklif</button>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td><strong>Fatima Al-Mansoor</strong><br><span style="font-size:0.74rem;color:#64748b;">PHD-CRM-1043</span></td>
+                                        <td>
+                                            🔗 Dubai MedTour Referans Acentesi                                                                                            <br><span style="font-size:0.74rem;color:#6d28d9;font-weight:700;">★ Referans Primi (%10): €1.450</span>
+                                                                                    </td>
+                                        <td><strong>€14.500</strong></td>
+                                        <td style="color:#059669;font-weight:700;">€3.500</td>
+                                        <td style="color:#b91c1c;font-weight:700;">€11.000</td>
+                                        <td style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                                            <span class="crm-badge pay-deposit">Deposit Paid</span>
+                                                                                            <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openPaymentPrompt(3)">+ € Tahsilat</button>
+                                                                                        <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openProformaQuote(3)">📄 Fatura/Teklif</button>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td><strong>James Whitaker</strong><br><span style="font-size:0.74rem;color:#64748b;">PHD-CRM-1042</span></td>
+                                        <td>
+                                            🔗 Google Ads UK (Reklam Teşvikli)                                                                                    </td>
+                                        <td><strong>€5.200</strong></td>
+                                        <td style="color:#059669;font-weight:700;">€2.000</td>
+                                        <td style="color:#b91c1c;font-weight:700;">€3.200</td>
+                                        <td style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                                            <span class="crm-badge pay-deposit">Deposit Paid</span>
+                                                                                            <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openPaymentPrompt(2)">+ € Tahsilat</button>
+                                                                                        <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openProformaQuote(2)">📄 Fatura/Teklif</button>
+                                        </td>
+                                    </tr>
+                                                                    <tr>
+                                        <td><strong>Klaus Weber</strong><br><span style="font-size:0.74rem;color:#64748b;">PHD-CRM-1041</span></td>
+                                        <td>
+                                            🔗 Munich Health Partner (Referans)                                                                                            <br><span style="font-size:0.74rem;color:#6d28d9;font-weight:700;">★ Referans Primi (%10): €840</span>
+                                                                                    </td>
+                                        <td><strong>€8.400</strong></td>
+                                        <td style="color:#059669;font-weight:700;">€8.400</td>
+                                        <td style="color:#b91c1c;font-weight:700;">€0</td>
+                                        <td style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                                            <span class="crm-badge pay-paid">Paid in Full</span>
+                                                                                        <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="openProformaQuote(1)">📄 Fatura/Teklif</button>
+                                        </td>
+                                    </tr>
+                                                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<!-- ADD / EDIT PATIENT MODAL -->
+<div class="crm-modal-bg" id="crmAddModal" onclick="this.classList.remove('open')">
+    <div class="crm-modal" onclick="event.stopPropagation()">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <h3 id="patientFormModalTitle" style="margin:0;color:#071e3d;font-size:1.2rem;">+ Yeni Uluslararası Hasta Kaydı</h3>
+            <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="document.getElementById('crmAddModal').classList.remove('open')">✕</button>
+        </div>
+        <form id="crmPatientForm" onsubmit="submitCrmPatientForm(event)">
+            <input type="hidden" name="patient_id" id="pf_id" value="">
+            <div class="crm-form-grid">
+                <div class="crm-field"><label>Hasta Adı Soyadı *</label><input type="text" name="full_name" id="pf_name" required placeholder="Örn: Lukas Schneider"></div>
+                <div class="crm-field"><label>Ülke &amp; Şehir *</label><input type="text" name="country" id="pf_country" required placeholder="Almanya (Münih)"></div>
+                <div class="crm-field"><label>WhatsApp / Telefon *</label><input type="text" name="phone" id="pf_phone" required placeholder="+49 170 000 0000"></div>
+                <div class="crm-field"><label>E-Posta</label><input type="email" name="email" id="pf_email" placeholder="patient@example.com"></div>
+                <div class="crm-field">
+                    <label>Ortopedik Tedavi *</label>
+                    <input type="text" name="treatment" id="pf_treatment" required value="Robotik Total Diz Protezi (MAKOplasty)">
+                </div>
+                <div class="crm-field">
+                    <label>Sorumlu Doktor *</label>
+                    <select name="doctor" id="pf_doctor">
+                        <option>Prof. Dr. Selim Karahan</option>
+                        <option>Doç. Dr. Elif Soylu</option>
+                        <option>Op. Dr. Murat Demirtaş</option>
+                        <option>Op. Dr. Zeynep Aksoy</option>
+                    </select>
+                </div>
+                <div class="crm-field">
+                    <label>Süreç Aşaması</label>
+                    <select name="stage" id="pf_stage">
+                                                    <option value="lead">New Lead / MRI Review</option>
+                                                    <option value="proposal">Quote Sent</option>
+                                                    <option value="travel">Flight &amp; Hotel Booked</option>
+                                                    <option value="surgery">In Surgery / Inpatient</option>
+                                                    <option value="completed">Discharged / Follow-up</option>
+                                            </select>
+                </div>
+                <div class="crm-field"><label>Planlanan Ameliyat Tarihi</label><input type="date" name="surgery_date" id="pf_date" value="2026-12-25"></div>
+                <div class="crm-field"><label>Uçak Biletleme / Uçuş Kodu</label><input type="text" name="flight_code" id="pf_flight" placeholder="TK1630 MUC → IST"></div>
+                <div class="crm-field"><label>5★ Konaklama Oteli</label><input type="text" name="hotel_name" id="pf_hotel" value="Fairmont Quasar Şişli (5★)"></div>
+                <div class="crm-field"><label>Paket Tutarı (€)</label><input type="number" name="package_eur" id="pf_pkg" value="7800"></div>
+                <div class="crm-field"><label>Ödenen / Kapora (€)</label><input type="number" name="paid_eur" id="pf_paid" value="2000"></div>
+                <div class="crm-field"><label>VIP Transfer Durumu</label><input type="text" name="transfer_status" id="pf_transfer" value="VIP Mercedes Vito Planlandı"></div>
+                <div class="crm-field"><label>Referans / Kanal Kaynağı</label><input type="text" name="referral_source" id="pf_ref" value="Munich Health Partner (Referans)"></div>
+            </div>
+            <div class="crm-field" style="margin-top:10px;">
+                <label>Klinik &amp; MR Değerlendirme Notu</label>
+                <textarea name="clinical_notes" id="pf_notes" rows="2" placeholder="3 Tesla MR bulguları, protez ölçüsü ve refakatçi bilgileri..."></textarea>
+            </div>
+            <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:10px;">
+                <button type="button" class="crm-btn crm-btn-ghost" onclick="document.getElementById('crmAddModal').classList.remove('open')">İptal</button>
+                <button type="submit" class="crm-btn crm-btn-primary">✓ Kaydet</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- WHATSAPP CHAT & DOSSIER MODAL -->
+<div class="crm-modal-bg" id="crmNotesModal" onclick="this.classList.remove('open')">
+    <div class="crm-modal" onclick="event.stopPropagation()">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <h3 id="notesModalTitle" style="margin:0;color:#071e3d;">Hasta Dosyası</h3>
+            <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="document.getElementById('crmNotesModal').classList.remove('open')">✕</button>
+        </div>
+        <div id="notesClinicalBox" style="background:#eff6ff;border:1px solid #bfdbfe;padding:11px 14px;border-radius:10px;font-size:0.84rem;margin-bottom:12px;"></div>
+
+        <div style="font-size:0.78rem;font-weight:800;color:#047857;margin-bottom:6px;">💬 Tek Tıkla Hazır WhatsApp Şablonu Gönder:</div>
+        <div class="wa-Quick-row">
+            <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="sendQuickWaTemplate('quote')">🇬🇧 İngilizce VIP Teklif Gönder</button>
+            <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="sendQuickWaTemplate('transfer')">✈️ Havalimanı VIP Karşılama Bilgisi</button>
+            <button type="button" class="crm-btn crm-btn-ghost crm-btn-sm" onclick="sendQuickWaTemplate('preop')">🏥 Ameliyat Öncesi Hazırlık Listesi</button>
+        </div>
+
+        <div class="wa-chat-box" id="notesListBox"></div>
+
+        <form onsubmit="submitPatientNote(event)" style="display:flex;gap:8px;">
+            <input type="hidden" id="activeNotePatientId" value="">
+            <select id="activeNoteChannel" style="padding:9px;border:1.5px solid #cbd5e1;border-radius:9px;font-family:inherit;">
+                <option value="WhatsApp">WhatsApp</option>
+                <option value="Telefon">Telefon</option>
+                <option value="E-Posta">E-Posta</option>
+            </select>
+            <input type="text" id="activeNoteText" required placeholder="WhatsApp mesajı veya klinik görüşme notu yazın..." style="flex:1;padding:9px 12px;border:1.5px solid #cbd5e1;border-radius:9px;font-family:inherit;">
+            <button type="submit" class="crm-btn crm-btn-emerald">Gönder →</button>
+        </form>
+    </div>
+</div>
+
+<!-- PRINTABLE PROFORMA QUOTE & TREATMENT PLAN MODAL -->
+<div class="crm-modal-bg" id="crmQuoteModal" onclick="this.classList.remove('open')">
+    <div class="crm-modal" style="max-width:760px;" onclick="event.stopPropagation()">
+        <div id="crmQuotePrintArea" style="border:2px solid #0f3868;border-radius:14px;padding:24px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #e2e8f0;padding-bottom:14px;margin-bottom:16px;">
+                <div>
+                    <img src="/phd-teknoloji-ortopedi/wp-content/uploads/phd/phd-logo-dark.png" alt="PHD Teknoloji" style="height:34px;width:auto;">
+                    <div style="font-size:0.75rem;font-weight:800;color:#0284c7;letter-spacing:0.08em;margin-top:4px;">RIGHT CHOICE TURKIYE • INTERNATIONAL ORTHOPEDIC HOSPITAL</div>
+                </div>
+                <div style="text-align:right;font-size:0.78rem;color:#475569;">
+                    <strong>PROFORMA TREATMENT PLAN &amp; QUOTE</strong><br>
+                    www.rightchoiceturkiye.com<br>
+                    info@rightchoiceturkiye.com • +90 (850) 777 00 22
+                </div>
+            </div>
+            <div id="crmQuoteDynamicBody"></div>
+        </div>
+        <div style="margin-top:14px;display:flex;justify-content:flex-end;gap:10px;">
+            <button type="button" class="crm-btn crm-btn-ghost" onclick="document.getElementById('crmQuoteModal').classList.remove('open')">Kapat</button>
+            <button type="button" class="crm-btn crm-btn-primary" onclick="window.print()">🖨️ Yazdır / PDF Olarak Kaydet</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const CRM_AJAX = "/phd-teknoloji-ortopedi/__static_crm_ajax__";
+const CRM_PATIENTS = [{"id":"7","patient_code":"PHD-CRM-1047","full_name":"Marco Rossi","country":"\u0130talya (Milano)","phone":"+39 347 812 6604","email":"m.rossi@example.it","treatment":"Omuz Rotator Man\u015fet 4K Artroskopi + PRP","doctor":"Do\u00e7. Dr. Elif Soylu","stage":"lead","surgery_date":"2027-01-09","flight_code":"TK1874 MXP \u2192 IST (Planlan\u0131yor)","hotel_name":"Teklif A\u015famas\u0131nda","transfer_status":"Teklif Bekleniyor","package_eur":"4600.00","paid_eur":"0.00","payment_status":"pending","referral_source":"Instagram \/ Meta Sa\u011fl\u0131k Turizmi Kampanyas\u0131","turquality_eligible":"1","clinical_notes":"Supraspinatus tam kat y\u0131rt\u0131k. \u0130ngilizce tedavi teklifi WhatsApp \u00fczerinden iletildi.","created_at":"2026-12-15 19:59:21"},{"id":"6","patient_code":"PHD-CRM-1046","full_name":"Elena Petrova","country":"Bulgaristan (Sofya)","phone":"+359 88 741 2903","email":"e.petrova@example.bg","treatment":"Unikondiler (Yar\u0131m) Robotik Diz Protezi","doctor":"Prof. Dr. Selim Karahan","stage":"travel","surgery_date":"2026-12-23","flight_code":"TK1028 SOF \u2192 IST (11:10)","hotel_name":"Radisson Blu \u015ei\u015fli (5\u2605)","transfer_status":"VIP Transfer Onayland\u0131","package_eur":"6800.00","paid_eur":"6800.00","payment_status":"paid","referral_source":"Balkan Medikal Acente Referans\u0131","turquality_eligible":"1","clinical_notes":"Medial kompartman artrozu. Ba\u011f koruyucu yar\u0131m diz protezi ile 5 g\u00fcnde taburculuk plan\u0131.","created_at":"2026-12-15 19:59:21"},{"id":"5","patient_code":"PHD-CRM-1045","full_name":"Hendrik Van Dijk","country":"Hollanda (Amsterdam)","phone":"+31 6 2910 4481","email":"h.vandijk@example.nl","treatment":"El Bile\u011fi Mikrocerrahi & Sinir Rekonstr\u00fcksiyonu","doctor":"Op. Dr. Zeynep Aksoy","stage":"lead","surgery_date":"2027-01-05","flight_code":"KL1613 AMS \u2192 IST (Planlan\u0131yor)","hotel_name":"Dedeman Bostanc\u0131 \/ \u015ei\u015fli","transfer_status":"\u00d6n De\u011ferlendirme A\u015famas\u0131nda","package_eur":"4300.00","paid_eur":"0.00","payment_status":"pending","referral_source":"rightchoiceturkiye.com Online Form","turquality_eligible":"1","clinical_notes":"EMG raporu ve el bile\u011fi MR g\u00f6r\u00fcnt\u00fcleri y\u00fcklendi. Op. Dr. Zeynep Aksoy online video g\u00f6r\u00fc\u015fme yapacak.","created_at":"2026-12-15 19:59:21"},{"id":"4","patient_code":"PHD-CRM-1044","full_name":"Sophie Laurent","country":"Fransa (Paris)","phone":"+33 6 42 88 19 05","email":"s.laurent@example.fr","treatment":"Robotik Total Kal\u00e7a Protezi + AlterG Rehabilitasyon","doctor":"Prof. Dr. Selim Karahan","stage":"completed","surgery_date":"2026-12-06","flight_code":"TK1827 IST \u2192 CDG (D\u00f6n\u00fc\u015f Yap\u0131ld\u0131)","hotel_name":"PHD VIP S\u00fcit + Marriott \u015ei\u015fli","transfer_status":"Taburcu VIP Transfer Tamamland\u0131","package_eur":"9100.00","paid_eur":"9100.00","payment_status":"paid","referral_source":"Eski Hasta Referans\u0131 (Jean Moreau)","turquality_eligible":"1","clinical_notes":"Operasyon sonras\u0131 24. saatte y\u00fcr\u00fct\u00fcld\u00fc. Fit-to-Fly u\u00e7u\u015f onay\u0131 ve uluslararas\u0131 implant pasaportu teslim edildi.","created_at":"2026-12-15 19:59:21"},{"id":"3","patient_code":"PHD-CRM-1043","full_name":"Fatima Al-Mansoor","country":"BAE (Dubai)","phone":"+971 50 612 8840","email":"f.mansoor@example.ae","treatment":"3B Navigasyonlu Skolyoz ve Omurga Cerrahisi","doctor":"Op. Dr. Murat Demirta\u015f","stage":"proposal","surgery_date":"2026-12-27","flight_code":"EK123 DXB \u2192 IST (Bekleniyor)","hotel_name":"Ritz-Carlton \u0130stanbul (VIP S\u00fcit)","transfer_status":"U\u00e7u\u015f Bileti Bekleniyor","package_eur":"14500.00","paid_eur":"3500.00","payment_status":"deposit","referral_source":"Dubai MedTour Referans Acentesi","turquality_eligible":"1","clinical_notes":"46 derece torakolomber skolyoz. O-Arm 3B n\u00f6ronavigasyon + n\u00f6romonit\u00f6rizasyon paketi sunuldu.","created_at":"2026-12-15 19:59:21"},{"id":"2","patient_code":"PHD-CRM-1042","full_name":"James Whitaker","country":"\u0130ngiltere (Londra)","phone":"+44 7700 900412","email":"j.whitaker@example.co.uk","treatment":"4K Artroskopik \u00d6n \u00c7apraz Ba\u011f (ACL) + Menisk\u00fcs","doctor":"Do\u00e7. Dr. Elif Soylu","stage":"travel","surgery_date":"2026-12-21","flight_code":"BA676 LHR \u2192 IST (16:05)","hotel_name":"Hilton \u0130stanbul Bomonti (5\u2605)","transfer_status":"IST Havaliman\u0131 Kar\u015f\u0131lama Onayl\u0131","package_eur":"5200.00","paid_eur":"2000.00","payment_status":"deposit","referral_source":"Google Ads UK (Reklam Te\u015fvikli)","turquality_eligible":"1","clinical_notes":"3 Tesla diz MR incelendi. ACL tam kat r\u00fcpt\u00fcr + medial menisk\u00fcs arka boynuz diki\u015fi planland\u0131.","created_at":"2026-12-15 19:59:21"},{"id":"1","patient_code":"PHD-CRM-1041","full_name":"Klaus Weber","country":"Almanya (Frankfurt)","phone":"+49 151 4820 9912","email":"k.weber@example.de","treatment":"Robotik Total Diz Protezi (MAKOplasty)","doctor":"Prof. Dr. Selim Karahan","stage":"surgery","surgery_date":"2026-12-18","flight_code":"TK1588 FRA \u2192 IST (14:20)","hotel_name":"Fairmont Quasar \u015ei\u015fli (5\u2605 VIP)","transfer_status":"VIP Mercedes Vito Planland\u0131","package_eur":"8400.00","paid_eur":"8400.00","payment_status":"paid","referral_source":"Munich Health Partner (Referans)","turquality_eligible":"1","clinical_notes":"Sa\u011f diz Evre 4 gonartroz. 3B BT taramas\u0131 tamamland\u0131, implant \u00f6l\u00e7\u00fcs\u00fc do\u011fruland\u0131.","created_at":"2026-12-15 19:59:21"}];
+const CRM_NOTES = {"1":[{"id":"1","patient_id":"1","channel":"WhatsApp","author":"Uluslararas\u0131 Hasta Koordinat\u00f6r\u00fc","note_text":"Klaus Weber ile WhatsApp \u00fczerinden MR\/R\u00f6ntgen dosyalar\u0131 teslim al\u0131nd\u0131 ve Prof. Dr. Selim Karahan konseyine sunuldu.","created_at":"2026-12-15 19:59:21"},{"id":"2","patient_id":"1","channel":"E-Posta","author":"U\u00e7u\u015f & Konaklama Masas\u0131","note_text":"U\u00e7u\u015f (TK1588 FRA \u2192 IST (14:20)) ve Fairmont Quasar \u015ei\u015fli (5\u2605 VIP) VIP transfer organizasyonu tamamland\u0131.","created_at":"2026-12-15 19:59:21"}],"2":[{"id":"3","patient_id":"2","channel":"WhatsApp","author":"Uluslararas\u0131 Hasta Koordinat\u00f6r\u00fc","note_text":"James Whitaker ile WhatsApp \u00fczerinden MR\/R\u00f6ntgen dosyalar\u0131 teslim al\u0131nd\u0131 ve Do\u00e7. Dr. Elif Soylu konseyine sunuldu.","created_at":"2026-12-15 19:59:21"},{"id":"4","patient_id":"2","channel":"E-Posta","author":"U\u00e7u\u015f & Konaklama Masas\u0131","note_text":"U\u00e7u\u015f (BA676 LHR \u2192 IST (16:05)) ve Hilton \u0130stanbul Bomonti (5\u2605) VIP transfer organizasyonu tamamland\u0131.","created_at":"2026-12-15 19:59:21"}],"3":[{"id":"5","patient_id":"3","channel":"WhatsApp","author":"Uluslararas\u0131 Hasta Koordinat\u00f6r\u00fc","note_text":"Fatima Al-Mansoor ile WhatsApp \u00fczerinden MR\/R\u00f6ntgen dosyalar\u0131 teslim al\u0131nd\u0131 ve Op. Dr. Murat Demirta\u015f konseyine sunuldu.","created_at":"2026-12-15 19:59:21"},{"id":"6","patient_id":"3","channel":"E-Posta","author":"U\u00e7u\u015f & Konaklama Masas\u0131","note_text":"U\u00e7u\u015f (EK123 DXB \u2192 IST (Bekleniyor)) ve Ritz-Carlton \u0130stanbul (VIP S\u00fcit) VIP transfer organizasyonu tamamland\u0131.","created_at":"2026-12-15 19:59:21"}],"4":[{"id":"7","patient_id":"4","channel":"WhatsApp","author":"Uluslararas\u0131 Hasta Koordinat\u00f6r\u00fc","note_text":"Sophie Laurent ile WhatsApp \u00fczerinden MR\/R\u00f6ntgen dosyalar\u0131 teslim al\u0131nd\u0131 ve Prof. Dr. Selim Karahan konseyine sunuldu.","created_at":"2026-12-15 19:59:21"},{"id":"8","patient_id":"4","channel":"E-Posta","author":"U\u00e7u\u015f & Konaklama Masas\u0131","note_text":"U\u00e7u\u015f (TK1827 IST \u2192 CDG (D\u00f6n\u00fc\u015f Yap\u0131ld\u0131)) ve PHD VIP S\u00fcit + Marriott \u015ei\u015fli VIP transfer organizasyonu tamamland\u0131.","created_at":"2026-12-15 19:59:21"}],"5":[{"id":"9","patient_id":"5","channel":"WhatsApp","author":"Uluslararas\u0131 Hasta Koordinat\u00f6r\u00fc","note_text":"Hendrik Van Dijk ile WhatsApp \u00fczerinden MR\/R\u00f6ntgen dosyalar\u0131 teslim al\u0131nd\u0131 ve Op. Dr. Zeynep Aksoy konseyine sunuldu.","created_at":"2026-12-15 19:59:21"}],"6":[{"id":"10","patient_id":"6","channel":"WhatsApp","author":"Uluslararas\u0131 Hasta Koordinat\u00f6r\u00fc","note_text":"Elena Petrova ile WhatsApp \u00fczerinden MR\/R\u00f6ntgen dosyalar\u0131 teslim al\u0131nd\u0131 ve Prof. Dr. Selim Karahan konseyine sunuldu.","created_at":"2026-12-15 19:59:21"}],"7":[{"id":"11","patient_id":"7","channel":"WhatsApp","author":"Uluslararas\u0131 Hasta Koordinat\u00f6r\u00fc","note_text":"Marco Rossi ile WhatsApp \u00fczerinden MR\/R\u00f6ntgen dosyalar\u0131 teslim al\u0131nd\u0131 ve Do\u00e7. Dr. Elif Soylu konseyine sunuldu.","created_at":"2026-12-15 19:59:21"}]};
+let draggedPatientId = null;
+
+function switchCrmTab(tabId) {
+    document.querySelectorAll('.crm-tab-pane').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.crm-nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === tabId);
+    });
+    const target = document.getElementById('tab-' + tabId);
+    if (target) target.classList.add('active');
+    try { window.location.hash = tabId; } catch(e) {}
+}
+
+document.querySelectorAll('.crm-nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchCrmTab(btn.getAttribute('data-tab')));
+});
+
+if (window.location.hash) {
+    const h = window.location.hash.replace('#', '');
+    if (document.getElementById('tab-' + h)) switchCrmTab(h);
+}
+
+function filterPatientsTable() {
+    const q = (document.getElementById('crmSearchInput').value || '').toLowerCase();
+    const st = document.getElementById('crmStageFilter').value;
+    const doc = document.getElementById('crmDoctorFilter').value;
+    document.querySelectorAll('#crmPatientsTable tbody tr').forEach(tr => {
+        const matchQ = tr.textContent.toLowerCase().includes(q);
+        const matchSt = !st || tr.getAttribute('data-stage') === st;
+        const matchDoc = !doc || tr.getAttribute('data-doctor') === doc;
+        tr.style.display = (matchQ && matchSt && matchDoc) ? '' : 'none';
+    });
+}
+
+// Drag & Drop Kanban
+function onKanbanDragStart(e, id) {
+    draggedPatientId = id;
+    e.dataTransfer.setData('text/plain', String(id));
+}
+function onKanbanDragOver(e) {
+    e.preventDefault();
+    e.currentTarget.classList.add('drag-over');
+}
+function onKanbanDragLeave(e) {
+    e.currentTarget.classList.remove('drag-over');
+}
+function onKanbanDrop(e, targetStage) {
+    e.preventDefault();
+    e.currentTarget.classList.remove('drag-over');
+    const id = draggedPatientId || parseInt(e.dataTransfer.getData('text/plain'), 10);
+    if (id) updatePatientStage(id, targetStage);
+}
+
+function updatePatientStage(id, newStage) {
+    const fd = new FormData();
+    fd.append('action', 'phd_crm_action');
+    fd.append('crm_op', 'update_stage');
+    fd.append('id', id);
+    fd.append('stage', newStage);
+    fetch(CRM_AJAX, { method: 'POST', body: fd }).then(() => window.location.reload());
+}
+
+function updateTransferStatus(id, statusVal) {
+    const fd = new FormData();
+    fd.append('action', 'phd_crm_action');
+    fd.append('crm_op', 'update_transfer');
+    fd.append('id', id);
+    fd.append('transfer_status', statusVal);
+    fetch(CRM_AJAX, { method: 'POST', body: fd });
+}
+
+function openPatientFormModal(pid) {
+    const form = document.getElementById('crmPatientForm');
+    form.reset();
+    if (!pid) {
+        document.getElementById('pf_id').value = '';
+        document.getElementById('patientFormModalTitle').textContent = '+ Yeni Uluslararası Hasta & CRM Kaydı';
+    } else {
+        const p = CRM_PATIENTS.find(x => parseInt(x.id, 10) === pid);
+        if (!p) return;
+        document.getElementById('patientFormModalTitle').textContent = '✏️ Hasta Dosyasını Düzenle — ' + p.patient_code;
+        document.getElementById('pf_id').value = p.id;
+        document.getElementById('pf_name').value = p.full_name;
+        document.getElementById('pf_country').value = p.country;
+        document.getElementById('pf_phone').value = p.phone;
+        document.getElementById('pf_email').value = p.email;
+        document.getElementById('pf_treatment').value = p.treatment;
+        document.getElementById('pf_doctor').value = p.doctor;
+        document.getElementById('pf_stage').value = p.stage;
+        document.getElementById('pf_date').value = p.surgery_date || '';
+        document.getElementById('pf_flight').value = p.flight_code;
+        document.getElementById('pf_hotel').value = p.hotel_name;
+        document.getElementById('pf_pkg').value = parseFloat(p.package_eur);
+        document.getElementById('pf_paid').value = parseFloat(p.paid_eur);
+        document.getElementById('pf_transfer').value = p.transfer_status;
+        document.getElementById('pf_ref').value = p.referral_source;
+        document.getElementById('pf_notes').value = p.clinical_notes || '';
+    }
+    document.getElementById('crmAddModal').classList.add('open');
+}
+
+function submitCrmPatientForm(e) {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const editId = document.getElementById('pf_id').value;
+    fd.append('action', 'phd_crm_action');
+    fd.append('crm_op', editId ? 'edit_patient' : 'add_patient');
+    fetch(CRM_AJAX, { method: 'POST', body: fd }).then(() => window.location.reload());
+}
+
+function openPaymentPrompt(pid) {
+    const p = CRM_PATIENTS.find(x => parseInt(x.id, 10) === pid);
+    if (!p) return;
+    const rem = Math.max(0, parseFloat(p.package_eur) - parseFloat(p.paid_eur));
+    const val = prompt(p.full_name + ' için yeni tahsilat tutarı girin (€) — Kalan Bakiye: €' + rem, rem > 0 ? rem : 1000);
+    if (!val || isNaN(parseFloat(val))) return;
+    const fd = new FormData();
+    fd.append('action', 'phd_crm_action');
+    fd.append('crm_op', 'record_payment');
+    fd.append('id', pid);
+    fd.append('amount_eur', parseFloat(val));
+    fetch(CRM_AJAX, { method: 'POST', body: fd }).then(() => window.location.reload());
+}
+
+function deleteCrmPatient(pid) {
+    if (!confirm('Bu hasta kaydını silmek istediğinize emin misiniz?')) return;
+    const fd = new FormData();
+    fd.append('action', 'phd_crm_action');
+    fd.append('crm_op', 'delete_patient');
+    fd.append('id', pid);
+    fetch(CRM_AJAX, { method: 'POST', body: fd }).then(() => window.location.reload());
+}
+
+function openPatientNotes(pid) {
+    const p = CRM_PATIENTS.find(x => parseInt(x.id, 10) === pid);
+    if (!p) return;
+    document.getElementById('activeNotePatientId').value = pid;
+    document.getElementById('notesModalTitle').textContent = '💬 ' + p.patient_code + ' — ' + p.full_name + ' (' + p.country + ')';
+    document.getElementById('notesClinicalBox').innerHTML =
+        '<strong>🦴 Tedavi:</strong> ' + p.treatment + ' • <strong>👨‍⚕️ Cerrah:</strong> ' + p.doctor +
+        '<br><strong>✈️ Uçuş & Otel:</strong> ' + p.flight_code + ' | ' + p.hotel_name +
+        '<br><strong>📋 Klinik MR Notu:</strong> ' + (p.clinical_notes || '-');
+    renderNotesList(pid);
+    document.getElementById('crmNotesModal').classList.add('open');
+}
+
+function renderNotesList(pid) {
+    const box = document.getElementById('notesListBox');
+    const arr = CRM_NOTES[pid] || [];
+    if (!arr.length) {
+        box.innerHTML = '<div style="color:#64748b;font-size:0.83rem;text-align:center;">Henüz mesaj kaydı yok.</div>';
+        return;
+    }
+    box.innerHTML = arr.map(n => {
+        const isIncoming = (n.channel === 'Hasta Mesajı' || n.channel === 'Web Formu');
+        return '<div class="wa-bubble ' + (isIncoming ? 'wa-in' : 'wa-out') + '">' +
+            '<div style="font-size:0.72rem;font-weight:800;opacity:0.8;margin-bottom:2px;">' + n.channel + ' • ' + n.author + '</div>' +
+            '<div>' + n.note_text + '</div>' +
+            '<div style="font-size:0.68rem;opacity:0.65;text-align:right;margin-top:3px;">' + n.created_at + ' ✓✓</div></div>';
+    }).join('');
+    box.scrollTop = box.scrollHeight;
+}
+
+function sendQuickWaTemplate(tplKey) {
+    const pid = parseInt(document.getElementById('activeNotePatientId').value, 10);
+    const p = CRM_PATIENTS.find(x => parseInt(x.id, 10) === pid);
+    if (!p) return;
+    const templates = {
+        quote: 'Dear ' + p.full_name + ', our Orthopedic Board (' + p.doctor + ') approved your ' + p.treatment + ' package (€' + parseFloat(p.package_eur).toLocaleString() + ' all-inclusive with 5★ Hotel & VIP Airport Transfer). — PHD Teknoloji Right Choice Turkiye',
+        transfer: 'Dear ' + p.full_name + ', our VIP Mercedes Vito chauffeur and English interpreter will greet you at Istanbul Airport Exit Gate 14 for flight ' + p.flight_code + '.',
+        preop: 'Pre-Op Reminder: Please stop blood thinners 5 days prior as advised, bring your MRI CD, and fast after midnight before ' + (p.surgery_date || 'surgery day') + '.'
+    };
+    document.getElementById('activeNoteChannel').value = 'WhatsApp';
+    document.getElementById('activeNoteText').value = templates[tplKey] || '';
+}
+
+function submitPatientNote(e) {
+    e.preventDefault();
+    const pid = parseInt(document.getElementById('activeNotePatientId').value, 10);
+    const ch = document.getElementById('activeNoteChannel').value;
+    const txt = document.getElementById('activeNoteText').value;
+    const fd = new FormData();
+    fd.append('action', 'phd_crm_action');
+    fd.append('crm_op', 'add_note');
+    fd.append('patient_id', pid);
+    fd.append('channel', ch);
+    fd.append('note_text', txt);
+    fetch(CRM_AJAX, { method: 'POST', body: fd })
+        .then(r => r.json())
+        .then(res => {
+            if (res.success) {
+                if (!CRM_NOTES[pid]) CRM_NOTES[pid] = [];
+                CRM_NOTES[pid].push(res.data);
+                document.getElementById('activeNoteText').value = '';
+                renderNotesList(pid);
+            }
+        });
+}
+
+function openProformaQuote(pid) {
+    const p = CRM_PATIENTS.find(x => parseInt(x.id, 10) === pid);
+    if (!p) return;
+    const pkg = parseFloat(p.package_eur);
+    const paid = parseFloat(p.paid_eur);
+    const rem = Math.max(0, pkg - paid);
+    document.getElementById('crmQuoteDynamicBody').innerHTML =
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;background:#f8fafc;padding:14px;border-radius:10px;font-size:0.85rem;margin-bottom:16px;">' +
+            '<div><strong>Hasta / Patient:</strong> ' + p.full_name + '<br><strong>Dosya Kodu:</strong> ' + p.patient_code + '<br><strong>Ülke:</strong> ' + p.country + '<br><strong>Telefon:</strong> ' + p.phone + '</div>' +
+            '<div><strong>Sorumlu Cerrah:</strong> ' + p.doctor + '<br><strong>Ameliyat Tarihi:</strong> ' + (p.surgery_date || 'Planlanıyor') + '<br><strong>Uçuş:</strong> ' + p.flight_code + '<br><strong>5★ Otel:</strong> ' + p.hotel_name + '</div>' +
+        '</div>' +
+        '<table style="width:100%;border-collapse:collapse;font-size:0.85rem;margin-bottom:16px;">' +
+            '<thead><tr style="background:#0f3868;color:#fff;"><th style="padding:9px;text-align:left;">Sağlık Turizmi Paket Kalemi</th><th style="padding:9px;text-align:right;">Tutar (€)</th></tr></thead>' +
+            '<tbody>' +
+                '<tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:9px;"><strong>' + p.treatment + '</strong> (Ameliyathane, FDA/CE İmplant & Pre-Op 3T MR/BT Check-Up)</td><td style="padding:9px;text-align:right;">€' + Math.round(pkg * 0.78).toLocaleString() + '</td></tr>' +
+                '<tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:9px;">5★ Otel Konaklama (' + p.hotel_name + ') + AlterG Robotik Fizik Tedavi Seansları</td><td style="padding:9px;text-align:right;">€' + Math.round(pkg * 0.15).toLocaleString() + '</td></tr>' +
+                '<tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:9px;">VIP Mercedes Vito Havalimanı-Otel-Hastane Transferleri & 7/24 Tercümanlık</td><td style="padding:9px;text-align:right;">€' + (pkg - Math.round(pkg * 0.78) - Math.round(pkg * 0.15)).toLocaleString() + '</td></tr>' +
+            '</tbody>' +
+        '</table>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;background:#eff6ff;padding:13px 16px;border-radius:10px;font-size:0.92rem;">' +
+            '<div><strong>Ödenen Kapora:</strong> €' + paid.toLocaleString() + '  |  <strong style="color:#b91c1c;">Kalan Bakiye: €' + rem.toLocaleString() + '</strong></div>' +
+            '<div style="font-size:1.15rem;font-weight:800;color:#0f3868;">GENEL TOPLAM: €' + pkg.toLocaleString() + '</div>' +
+        '</div>';
+    document.getElementById('crmQuoteModal').classList.add('open');
+}
+
+function submitNewCrmTask(e) {
+    e.preventDefault();
+    const fd = new FormData();
+    fd.append('action', 'phd_crm_action');
+    fd.append('crm_op', 'add_task');
+    fd.append('title', document.getElementById('newTaskTitle').value);
+    fd.append('assignee', document.getElementById('newTaskAssignee').value);
+    fetch(CRM_AJAX, { method: 'POST', body: fd }).then(() => { window.location.hash = 'logistics'; window.location.reload(); });
+}
+
+function toggleCrmTask(id, checked) {
+    const fd = new FormData();
+    fd.append('action', 'phd_crm_action');
+    fd.append('crm_op', 'toggle_task');
+    fd.append('id', id);
+    fd.append('is_done', checked ? 1 : 0);
+    fetch(CRM_AJAX, { method: 'POST', body: fd }).then(() => { window.location.hash = 'logistics'; window.location.reload(); });
+}
+
+function recalcTurquality() {
+    const fl = parseFloat(document.getElementById('calcFlightEur').value || 0);
+    const ad = parseFloat(document.getElementById('calcAdsEur').value || 0);
+    const su = parseFloat(document.getElementById('calcSustEur').value || 0);
+    const grant = Math.round(fl * 0.60 + ad * 0.50 + su * 0.50);
+    document.getElementById('calcGrantResult').textContent = '€' + grant.toLocaleString('tr-TR');
+}
+</script>
+<script src="/phd-teknoloji-ortopedi/assets/static-demo.js" defer></script>
+</body>
+</html>
