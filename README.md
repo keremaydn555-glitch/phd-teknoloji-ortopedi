@@ -57,13 +57,21 @@ Yönetim paneline tek tıkla **Demo Yönetici Girişi** ile erişilebilir (kulla
 
 ## 📸 Ekran Görüntüleri
 
-| Türkçe Anasayfa | İngilizce Anasayfa (Çift Dil EN) |
-| :---: | :---: |
-| ![Anasayfa TR](screenshots/anasayfa.png) | ![Home EN](screenshots/en-home.png) |
+### Özel CMS v1.0 Yönetim Paneli (`/admin/`)
 
-| Kurumsal | Tıbbi Birimler |
+| 1. Genel Bakış (Dashboard) | 2. Site Ayarları & Çift Dil Editör |
 | :---: | :---: |
-| ![Kurumsal](screenshots/kurumsal.png) | ![Tıbbi Birimler](screenshots/tibbi-birimler.png) |
+| ![CMS Dashboard](screenshots/cms-admin-dashboard.png) | ![CMS Ayarlar & Sayfalar](screenshots/cms-admin-pages.png) |
+
+| 5. Medya & Galeri Kütüphanesi (14 Dosya) | Canlı TR Anasayfa (`CMS Paneli` Entegreli) |
+| :---: | :---: |
+| ![CMS Medya Kütüphanesi](screenshots/cms-admin-media.png) | ![Anasayfa TR](screenshots/anasayfa.png) |
+
+### Web Sitesi Sayfaları
+
+| İngilizce Anasayfa (Çift Dil EN) | Kurumsal |
+| :---: | :---: |
+| ![Home EN](screenshots/en-home.png) | ![Kurumsal](screenshots/kurumsal.png) |
 
 | Uzman Doktorlar | Galeri & Lightbox |
 | :---: | :---: |
