@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PHD Özel CMS v1.0 — İçerik Yönetim Paneli | Right Choice Turkiye</title>
+  <link rel="icon" type="image/png" href="/phd-teknoloji-ortopedi/assets/media/phd-favicon.png">
+  <style>
+    :root {
+      --navy-dark: #071e3d;
+      --navy: #0f3868;
+      --cyan: #0284c7;
+      --cyan-light: #38bdf8;
+      --emerald: #059669;
+      --danger: #dc2626;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* LOGIN SCREEN */
+    .cms-login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at 20% 20%, #0f3868 0%, #071e3d 55%, #041226 100%);
+    }
+    .cms-login-card {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 36px 32px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.42);
+      text-align: center;
+    }
+    .cms-login-card img { height: 42px; width: auto; margin-bottom: 12px; }
+    .cms-pill {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .cms-login-card h1 { margin: 0 0 6px; font-size: 1.45rem; color: var(--navy-dark); }
+    .cms-login-card p { margin: 0 0 22px; font-size: 0.88rem; color: var(--muted); }
+    .cms-input-group { text-align: left; margin-bottom: 14px; }
+    .cms-input-group label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--navy-dark); margin-bottom: 5px; }
+    .cms-input-group input, .cms-input-group select, .cms-input-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #f8fafc;
+    }
+    .cms-input-group input:focus, .cms-input-group select:focus, .cms-input-group textarea:focus {
+      outline: none;
+      border-color: var(--cyan);
+      background: #fff;
+    }
+
+    /* BUTTONS */
+    .cms-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .cms-btn-primary { background: linear-gradient(135deg, var(--navy), var(--cyan)); color: #fff; }
+    .cms-btn-primary:hover { filter: brightness(1.08); }
+    .cms-btn-emerald { background: linear-gradient(135deg, #047857, #10b981); color: #fff; }
+    .cms-btn-ghost { background: #fff; color: var(--navy-dark); border: 1.5px solid #cbd5e1; }
+    .cms-btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+    .cms-btn-danger { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+    .cms-btn-sm { padding: 6px 11px; font-size: 0.78rem; border-radius: 8px; }
+
+    /* APP SHELL */
+    .cms-shell { display: none; min-height: 100vh; }
+    .cms-shell.active { display: grid; grid-template-columns: 270px 1fr; }
+
+    .cms-sidebar {
+      background: linear-gradient(180deg, #071e3d 0%, #0b2c57 100%);
+      color: #fff;
+      padding: 22px 16px;
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .cms-brand { padding: 6px 8px 18px; border-bottom: 1px solid rgba(255,255,255,0.12); margin-bottom: 14px; }
+    .cms-brand img { height: 34px; width: auto; display: block; margin-bottom: 8px; }
+    .cms-brand-tag {
+      display: inline-block;
+      background: rgba(56,189,248,0.18);
+      border: 1px solid rgba(56,189,248,0.45);
+      color: #bae6fd;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .cms-nav-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      text-align: left;
+      padding: 11px 13px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+      transition: all 0.15s ease;
+    }
+    .cms-nav-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
+    .cms-nav-btn.active { background: linear-gradient(90deg, #0284c7, #0ea5e9); color: #fff; box-shadow: 0 6px 18px rgba(2,132,199,0.35); }
+    .cms-nav-pill {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .cms-sidebar-foot {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      font-size: 0.79rem;
+      color: #94a3b8;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .cms-sidebar-foot a { color: #bae6fd; font-weight: 600; }
+    .cms-sidebar-foot a:hover { color: #fff; }
+
+    /* MAIN */
+    .cms-main { display: flex; flex-direction: column; min-width: 0; }
+    .cms-topbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 16px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .cms-topbar h1 { margin: 0; font-size: 1.2rem; color: var(--navy-dark); display: flex; align-items: center; gap: 8px; }
+    .cms-live-dot { width: 10px; height: 10px; border-radius: 50%; background: #10b981; box-shadow: 0 0 0 4px rgba(16,185,129,0.2); display: inline-block; }
+    .cms-topbar-sub { font-size: 0.79rem; color: var(--muted); margin-top: 2px; }
+    .cms-topbar-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    .cms-content { padding: 24px 26px 40px; }
+    .cms-tab { display: none; }
+    .cms-tab.active { display: block; }
+
+    .cms-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 22px; }
+    .cms-kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 10px rgba(15,23,42,0.04);
+    }
+    .cms-kpi-lbl { display: flex; justify-content: space-between; font-size: 0.76rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .cms-kpi-val { font-size: 2rem; font-weight: 800; color: var(--navy-dark); margin: 8px 0 4px; }
+    .cms-kpi-sub { font-size: 0.79rem; color: #059669; font-weight: 700; }
+
+    .cms-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(15,23,42,0.04);
+    }
+    .cms-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .cms-panel-head h2 { margin: 0; font-size: 1.05rem; color: var(--navy-dark); }
+
+    .cms-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .cms-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .cms-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+    .cms-table-wrap { overflow-x: auto; }
+    table.cms-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    table.cms-table th {
+      text-align: left;
+      padding: 10px 12px;
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1.5px solid var(--border);
+    }
+    table.cms-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+    table.cms-table tr:hover td { background: #f8fafc; }
+
+    .cms-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .b-tr { background: #fee2e2; color: #b91c1c; }
+    .b-en { background: #dbeafe; color: #1d4ed8; }
+    .b-ok { background: #d1fae5; color: #047857; }
+    .b-cyan { background: #e0f2fe; color: #0369a1; }
+
+    .cms-media-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+    .cms-media-thumb {
+      height: 140px;
+      background: #071e3d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .cms-media-thumb img, .cms-media-thumb video { width: 100%; height: 100%; object-fit: cover; }
+    .cms-media-body { padding: 10px 12px; font-size: 0.8rem; }
+
+    .cms-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #065f46;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+      z-index: 9999;
+      display: none;
+    }
+    .cms-toast.show { display: block; }
+
+    /* MODAL */
+    .cms-modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(7,30,61,0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 500;
+      padding: 20px;
+    }
+    .cms-modal-bg.open { display: flex; }
+    .cms-modal {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    }
+
+    @media (max-width: 1120px) {
+      .cms-kpis, .cms-grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .cms-grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .cms-grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 860px) {
+      .cms-shell.active { grid-template-columns: 1fr; }
+      .cms-sidebar { position: relative; height: auto; }
+      .cms-kpis, .cms-grid-3, .cms-grid-4 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN GATE -->
+  <div class="cms-login-wrap" id="cmsLoginView">
+    <div class="cms-login-card">
+      <img src="/phd-teknoloji-ortopedi/assets/media/phd-logo-dark.png" alt="PHD Teknoloji">
+      <div><span class="cms-pill">Özel CMS v1.0 • Hazır CMS Yok</span></div>
+      <h1>PHD İçerik Yönetim Paneli</h1>
+      <p>Right Choice Turkiye — Ortopedik Cerrahi Sağlık Turizmi Web Sitesi Özel Yönetim Sistemi</p>
+
+      <button type="button" class="cms-btn cms-btn-emerald" style="width:100%;padding:13px;font-size:0.95rem;margin-bottom:18px;" id="btnDemoLogin">
+        ⚡ Demo Yönetici Girişi (Tek Tıkla Paneli Aç)
+      </button>
+
+      <div style="border-top:1px solid #e2e8f0;padding-top:16px;text-align:left;">
+        <div style="font-size:0.78rem;color:#64748b;margin-bottom:10px;text-align:center;">
+          Bu sistem %100 özel HTML5 / CSS3 / JavaScript / JSON mimarisiyle geliştirilmiştir. Değişiklikler tarayıcı belleğinde (<code>localStorage</code>) canlı olarak siteye yansır.
+        </div>
+        <a class="cms-btn cms-btn-ghost" style="width:100%;" href="/phd-teknoloji-ortopedi/">← Web Sitesine Dön</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN SHELL -->
+  <div class="cms-shell" id="cmsAppShell">
+    <aside class="cms-sidebar">
+      <div class="cms-brand">
+        <img src="/phd-teknoloji-ortopedi/assets/media/phd-logo-white.png" alt="PHD Teknoloji">
+        <span class="cms-brand-tag">PHD ÖZEL CMS v1.0</span>
+        <div style="font-size:0.74rem;color:#94a3b8;margin-top:6px;">Right Choice Turkiye • Sıfırdan Geliştirildi</div>
+      </div>
+
+      <button type="button" class="cms-nav-btn active" data-tab="overview">
+        <span>📊 1. Genel Bakış</span>
+      </button>
+      <button type="button" class="cms-nav-btn" data-tab="settings">
+        <span>🌐 2. Site Ayarları &amp; Sayfalar</span>
+        <span class="cms-nav-pill" id="pillPages">22</span>
+      </button>
+      <button type="button" class="cms-nav-btn" data-tab="articles">
+        <span>📝 3. Makale Yönetimi (TR/EN)</span>
+        <span class="cms-nav-pill" id="pillArticles">4</span>
+      </button>
+      <button type="button" class="cms-nav-btn" data-tab="doctors">
+        <span>👨‍⚕️ 4. Uzman Doktorlar</span>
+        <span class="cms-nav-pill" id="pillDoctors">4</span>
+      </button>
+      <button type="button" class="cms-nav-btn" data-tab="media">
+        <span>🖼️ 5. Medya &amp; Galeri</span>
+        <span class="cms-nav-pill" id="pillMedia">14</span>
+      </button>
+      <button type="button" class="cms-nav-btn" data-tab="leads">
+        <span>📨 6. Formlar &amp; Mimari</span>
+        <span class="cms-nav-pill" id="pillLeads">0</span>
+      </button>
+
+      <div class="cms-sidebar-foot">
+        <a href="/phd-teknoloji-ortopedi/">↗ Canlı Web Sitesi (TR)</a>
+        <a href="/phd-teknoloji-ortopedi/en/home/">↗ Live Website (EN)</a>
+        <a href="/phd-teknoloji-ortopedi/crm/">📊 Sağlık Turizmi CRM v3.0</a>
+        <button type="button" class="cms-btn cms-btn-ghost cms-btn-sm" id="btnLogout" style="margin-top:8px;background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.2);">🔒 Çıkış Yap</button>
+      </div>
+    </aside>
+
+    <div class="cms-main">
+      <header class="cms-topbar">
+        <div>
+          <h1><span class="cms-live-dot"></span> PHD Teknoloji — Özel İçerik Yönetim Paneli (Custom CMS)</h1>
+          <div class="cms-topbar-sub">HTML5 • CSS3 RWD • Vanilla ES6 JavaScript • JSON Veri Motoru • Canlı Çift Dil (TR / EN)</div>
+        </div>
+        <div class="cms-topbar-actions">
+          <button type="button" class="cms-btn cms-btn-ghost cms-btn-sm" id="btnExportJson">📥 JSON Yedek İndir</button>
+          <label class="cms-btn cms-btn-ghost cms-btn-sm" style="cursor:pointer;">
+            📤 JSON Geri Yükle
+            <input type="file" id="inputImportJson" accept=".json" style="display:none;">
+          </label>
+          <button type="button" class="cms-btn cms-btn-ghost cms-btn-sm" id="btnResetCms">🔄 Sıfırla</button>
+          <a class="cms-btn cms-btn-primary cms-btn-sm" href="/phd-teknoloji-ortopedi/" target="_blank">↗ Siteyi Gör</a>
+        </div>
+      </header>
+
+      <div class="cms-content">
+
+        <!-- TAB 1: DASHBOARD -->
+        <section class="cms-tab active" id="tab-overview">
+          <div class="cms-kpis">
+            <div class="cms-kpi">
+              <div class="cms-kpi-lbl"><span>Yayınlanan Sayfa</span><span>🌐</span></div>
+              <div class="cms-kpi-val" id="kpiPages">22</div>
+              <div class="cms-kpi-sub">11 TR + 11 EN Manuel Eşleşme</div>
+            </div>
+            <div class="cms-kpi">
+              <div class="cms-kpi-lbl"><span>Ortopedi Makalesi</span><span>📝</span></div>
+              <div class="cms-kpi-val" id="kpiArticles">4</div>
+              <div class="cms-kpi-sub">Kategori &amp; Etiketli İçerik</div>
+            </div>
+            <div class="cms-kpi">
+              <div class="cms-kpi-lbl"><span>Uzman Doktor</span><span>👨‍⚕️</span></div>
+              <div class="cms-kpi-val" id="kpiDoctors">4</div>
+              <div class="cms-kpi-sub">TR / EN Çift Dil Kartlar</div>
+            </div>
+            <div class="cms-kpi">
+              <div class="cms-kpi-lbl"><span>Medya &amp; CRM Kaydı</span><span>📊</span></div>
+              <div class="cms-kpi-val" id="kpiMedia">14</div>
+              <div class="cms-kpi-sub" id="kpiCrmSync">CRM Hasta Dosyası Yükleniyor...</div>
+            </div>
+          </div>
+
+          <div class="cms-grid-2">
+            <div class="cms-panel" style="margin-bottom:0;">
+              <div class="cms-panel-head">
+                <h2>🚀 Hızlı Yönetim Kısayolları</h2>
+                <span class="cms-badge b-ok">Yayında • GitHub Pages</span>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <button type="button" class="cms-btn cms-btn-primary" onclick="switchCmsTab('settings')">⚙️ Hero &amp; Site Ayarlarını Düzenle</button>
+                <button type="button" class="cms-btn cms-btn-emerald" onclick="openArticleModal(null)">+ Yeni Makale Yayınla</button>
+                <button type="button" class="cms-btn cms-btn-ghost" onclick="openDoctorModal(null)">+ Yeni Doktor Ekle</button>
+                <a class="cms-btn cms-btn-ghost" href="/phd-teknoloji-ortopedi/crm/">📊 Sağlık CRM v3.0 Panelini Aç</a>
+              </div>
+              <div style="margin-top:16px;padding:14px;border-radius:12px;background:#eff6ff;border:1px solid #bfdbfe;font-size:0.84rem;line-height:1.6;">
+                <strong>ℹ️ Canlı Senkronizasyon:</strong> Bu yönetim panelinde yaptığınız her ayar güncellemesi, yeni makale, doktor ve galeri eklemesi <code>localStorage</code> üzerinden doğrudan <strong>anasayfa, makaleler, doktorlar ve galeri</strong> sayfalarına anında yansır.
+              </div>
+            </div>
+
+            <div class="cms-panel" style="margin-bottom:0;">
+              <div class="cms-panel-head">
+                <h2>🧩 Özel CMS Sistem Mimarisi</h2>
+                <span class="cms-badge b-cyan">Hazır CMS Kullanılmadı</span>
+              </div>
+              <table class="cms-table">
+                <tbody>
+                  <tr><td><strong>Çekirdek Yapı</strong></td><td>Özel HTML5 + CSS3 (RWD) + Vanilla ES6+ JavaScript</td></tr>
+                  <tr><td><strong>İçerik Motoru</strong></td><td><code>docs/data/cms-seed.json</code> + <code>cms-runtime.js</code></td></tr>
+                  <tr><td><strong>Yönetim Paneli</strong></td><td><code>/admin/</code> — <code>cms-admin.js</code> (6 tam modül)</td></tr>
+                  <tr><td><strong>Çoklu Dil</strong></td><td>Manuel TR / EN sayfa çiftleri &amp; dil değiştirici</td></tr>
+                  <tr><td><strong>CRM Entegrasyonu</strong></td><td><code>/crm/</code> — Sağlık Turizmi CRM v3.0 (<code>crm-engine.js</code>)</td></tr>
+                  <tr><td><strong>Barındırma</strong></td><td>GitHub Pages (HTTPS • Sürekli Yayın)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: SITE SETTINGS & 22-PAGE MAP -->
+        <section class="cms-tab" id="tab-settings">
+          <div class="cms-panel">
+            <div class="cms-panel-head">
+              <h2>⚙️ Genel Site Ayarları ve Çift Dil Hero İçerik Editörü</h2>
+              <span class="cms-badge b-ok">Değişiklikler anında canlıya yansır</span>
+            </div>
+            <form id="cmsSettingsForm">
+              <div class="cms-grid-3">
+                <div class="cms-input-group"><label>Firma Adı</label><input type="text" id="set_brand"></div>
+                <div class="cms-input-group"><label>Slogan</label><input type="text" id="set_slogan"></div>
+                <div class="cms-input-group"><label>Alan Adı (Kurumsal)</label><input type="text" id="set_domain"></div>
+                <div class="cms-input-group"><label>Telefon / WhatsApp</label><input type="text" id="set_phone"></div>
+                <div class="cms-input-group"><label>E-Posta</label><input type="email" id="set_email"></div>
+                <div class="cms-input-group"><label>Adres</label><input type="text" id="set_address"></div>
+              </div>
+              <div class="cms-grid-2" style="margin-top:6px;">
+                <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px;">
+                  <div style="font-weight:800;font-size:0.86rem;margin-bottom:10px;color:#b91c1c;">🇹🇷 Türkçe Anasayfa İçerikleri</div>
+                  <div class="cms-input-group"><label>Üst Bant Duyuru Metni (TR)</label><input type="text" id="set_tr_notice"></div>
+                  <div class="cms-input-group"><label>Hero Ana Başlık (TR)</label><input type="text" id="set_tr_hero_title"></div>
+                  <div class="cms-input-group"><label>Hero Açıklama Metni (TR)</label><textarea rows="3" id="set_tr_hero_sub"></textarea></div>
+                </div>
+                <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px;">
+                  <div style="font-weight:800;font-size:0.86rem;margin-bottom:10px;color:#1d4ed8;">🇬🇧 English Homepage Content</div>
+                  <div class="cms-input-group"><label>Topbar Notice (EN)</label><input type="text" id="set_en_notice"></div>
+                  <div class="cms-input-group"><label>Hero Title (EN)</label><input type="text" id="set_en_hero_title"></div>
+                  <div class="cms-input-group"><label>Hero Subtitle (EN)</label><textarea rows="3" id="set_en_hero_sub"></textarea></div>
+                </div>
+              </div>
+              <div style="margin-top:14px;display:flex;justify-content:flex-end;gap:10px;">
+                <a class="cms-btn cms-btn-ghost" href="/phd-teknoloji-ortopedi/" target="_blank">↗ TR Önizle</a>
+                <a class="cms-btn cms-btn-ghost" href="/phd-teknoloji-ortopedi/en/home/" target="_blank">↗ EN Önizle</a>
+                <button type="submit" class="cms-btn cms-btn-primary">✓ Ayarları Kaydet ve Yayınla</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="cms-panel">
+            <div class="cms-panel-head">
+              <h2>🗂️ Yayınlanan Sayfalar Haritası (TR &amp; EN)</h2>
+              <span class="cms-badge b-cyan" id="pagesCountBadge">22 Sayfa</span>
+            </div>
+            <div class="cms-table-wrap">
+              <table class="cms-table" id="cmsPagesTable">
+                <thead>
+                  <tr><th>#</th><th>Dil</th><th>Sayfa Başlığı</th><th>Rota (URL)</th><th>Tür</th><th>Durum</th><th>İşlem</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: ARTICLES CRUD -->
+        <section class="cms-tab" id="tab-articles">
+          <div class="cms-panel">
+            <div class="cms-panel-head">
+              <h2>📝 Makale &amp; Blog Yönetimi (Kategori ve Etiketli)</h2>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <select id="articleLangFilter" style="padding:7px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-family:inherit;">
+                  <option value="">Tüm Diller (TR + EN)</option>
+                  <option value="tr">🇹🇷 Türkçe</option>
+                  <option value="en">🇬🇧 English</option>
+                </select>
+                <button type="button" class="cms-btn cms-btn-emerald cms-btn-sm" onclick="openArticleModal(null)">+ Yeni Makale Ekle</button>
+              </div>
+            </div>
+            <div class="cms-table-wrap">
+              <table class="cms-table" id="cmsArticlesTable">
+                <thead>
+                  <tr><th>Dil</th><th>Görsel</th><th>Başlık &amp; Özet</th><th>Kategori</th><th>Etiketler</th><th>Yazar</th><th>İşlem</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: DOCTORS CRUD -->
+        <section class="cms-tab" id="tab-doctors">
+          <div class="cms-panel">
+            <div class="cms-panel-head">
+              <h2>👨‍⚕️ Uzman Doktor Kadrosu Yönetimi</h2>
+              <button type="button" class="cms-btn cms-btn-emerald cms-btn-sm" onclick="openDoctorModal(null)">+ Yeni Doktor Ekle</button>
+            </div>
+            <div class="cms-grid-4" id="cmsDoctorsGrid"></div>
+          </div>
+        </section>
+
+        <!-- TAB 5: MEDIA & GALLERY -->
+        <section class="cms-tab" id="tab-media">
+          <div class="cms-panel">
+            <div class="cms-panel-head">
+              <h2>➕ Galeriye Yeni Görsel Öğesi Ekle</h2>
+              <span class="cms-badge b-cyan">/galeri/ sayfasında canlı görünür</span>
+            </div>
+            <form id="cmsGalleryAddForm" style="display:grid;grid-template-columns:1.2fr 1.2fr 1.5fr auto;gap:10px;align-items:end;">
+              <div class="cms-input-group" style="margin:0;"><label>Başlık *</label><input type="text" id="gal_title" required placeholder="Örn: Yeni 3T MR Ünitesi"></div>
+              <div class="cms-input-group" style="margin:0;">
+                <label>Görsel Seç</label>
+                <select id="gal_url"></select>
+              </div>
+              <div class="cms-input-group" style="margin:0;"><label>Açıklama</label><input type="text" id="gal_desc" placeholder="Kısa galeri açıklaması..."></div>
+              <button type="submit" class="cms-btn cms-btn-primary">Ekle</button>
+            </form>
+          </div>
+
+          <div class="cms-panel">
+            <div class="cms-panel-head">
+              <h2>🖼️ Medya Kütüphanesi (<code>assets/media/</code>)</h2>
+              <span class="cms-badge b-ok" id="mediaCountBadge">14 Dosya</span>
+            </div>
+            <div class="cms-grid-4" id="cmsMediaGrid"></div>
+          </div>
+        </section>
+
+        <!-- TAB 6: LEADS & ARCHITECTURE -->
+        <section class="cms-tab" id="tab-leads">
+          <div class="cms-panel">
+            <div class="cms-panel-head">
+              <h2>📨 Web Sitesinden Gelen Randevu &amp; İletişim Talepleri (CRM Köprüsü)</h2>
+              <a class="cms-btn cms-btn-emerald cms-btn-sm" href="/phd-teknoloji-ortopedi/crm/">📊 Tüm CRM v3.0 Panelini Aç →</a>
+            </div>
+            <div class="cms-table-wrap">
+              <table class="cms-table" id="cmsLeadsTable">
+                <thead>
+                  <tr><th>Kod</th><th>Hasta</th><th>Ülke</th><th>Tedavi</th><th>Doktor</th><th>Aşama</th><th>Kaynak</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="cms-panel">
+            <div class="cms-panel-head">
+              <h2>🏗️ Proje Teknik Dokümantasyonu</h2>
+              <span class="cms-badge b-ok">%100 Özel CMS</span>
+            </div>
+            <p style="font-size:0.9rem;color:#334155;line-height:1.7;margin:0;">
+              <strong>PHD Teknoloji — "Right Choice Turkiye"</strong> projesi, <strong>İçerik Yönetim Sistemleri (MBIL 215)</strong> final dersi kapsamında hiçbir hazır CMS kullanılmadan <strong>HTML5, CSS3 (Responsive Grid/Flexbox), Vanilla ES6+ JavaScript, JSON veri katmanı ve <code>localStorage</code> kalıcılık motoru</strong> ile geliştirilmiştir. Tüm Türkçe ve İngilizce sayfalar manuel olarak eşleştirilmiştir. Sistem, <strong>Sağlık Turizmi CRM v3.0</strong> ile entegre çalışır ve <strong>GitHub Pages</strong> üzerinde yayındadır.
+            </p>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ARTICLE MODAL -->
+  <div class="cms-modal-bg" id="cmsArticleModal" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="cms-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3 id="artModalTitle" style="margin:0;color:var(--navy-dark);">+ Yeni Makale</h3>
+        <button type="button" class="cms-btn cms-btn-ghost cms-btn-sm" onclick="document.getElementById('cmsArticleModal').classList.remove('open')">✕</button>
+      </div>
+      <form id="cmsArticleForm">
+        <input type="hidden" id="art_id">
+        <div class="cms-grid-2">
+          <div class="cms-input-group">
+            <label>Dil *</label>
+            <select id="art_lang"><option value="tr">🇹🇷 Türkçe</option><option value="en">🇬🇧 English</option></select>
+          </div>
+          <div class="cms-input-group"><label>Kategori *</label><input type="text" id="art_cat" required placeholder="Örn: Ortopedik Cerrahi"></div>
+        </div>
+        <div class="cms-input-group"><label>Makale Başlığı *</label><input type="text" id="art_title" required></div>
+        <div class="cms-grid-2">
+          <div class="cms-input-group"><label>Yazar</label><input type="text" id="art_author" value="Prof. Dr. Selim Karahan"></div>
+          <div class="cms-input-group">
+            <label>Kapak Görseli</label>
+            <select id="art_image">
+              <option value="/phd-teknoloji-ortopedi/assets/media/robotic-ortho-surgery.jpg">Robotik Ameliyathane</option>
+              <option value="/phd-teknoloji-ortopedi/assets/media/arthroscopy-sports.jpg">Artroskopi &amp; Spor</option>
+              <option value="/phd-teknoloji-ortopedi/assets/media/spine-surgery-unit.jpg">Omurga Ünitesi</option>
+              <option value="/phd-teknoloji-ortopedi/assets/media/rehab-physiotherapy.jpg">Fizik Tedavi &amp; Rehab</option>
+              <option value="/phd-teknoloji-ortopedi/assets/media/hospital-exterior.jpg">Hastane Dış Cephe</option>
+              <option value="/phd-teknoloji-ortopedi/assets/media/vip-patient-suite.jpg">VIP Hasta Süiti</option>
+            </select>
+          </div>
+        </div>
+        <div class="cms-input-group"><label>Etiketler (virgülle ayırın)</label><input type="text" id="art_tags" placeholder="robotik cerrahi, diz protezi, ortopedi"></div>
+        <div class="cms-input-group"><label>Kısa Özet *</label><textarea id="art_excerpt" rows="2" required></textarea></div>
+        <div class="cms-input-group"><label>Tam Makale İçeriği</label><textarea id="art_content" rows="4"></textarea></div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px;">
+          <button type="button" class="cms-btn cms-btn-ghost" onclick="document.getElementById('cmsArticleModal').classList.remove('open')">İptal</button>
+          <button type="submit" class="cms-btn cms-btn-primary">✓ Yayınla</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DOCTOR MODAL -->
+  <div class="cms-modal-bg" id="cmsDoctorModal" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="cms-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3 id="docModalTitle" style="margin:0;color:var(--navy-dark);">+ Yeni Uzman Doktor</h3>
+        <button type="button" class="cms-btn cms-btn-ghost cms-btn-sm" onclick="document.getElementById('cmsDoctorModal').classList.remove('open')">✕</button>
+      </div>
+      <form id="cmsDoctorForm">
+        <input type="hidden" id="doc_id">
+        <div class="cms-grid-2">
+          <div class="cms-input-group"><label>Ad Soyad &amp; Unvan *</label><input type="text" id="doc_name" required placeholder="Op. Dr. ..."></div>
+          <div class="cms-input-group"><label>Deneyim</label><input type="text" id="doc_exp" placeholder="10 Yıl"></div>
+        </div>
+        <div class="cms-grid-2">
+          <div class="cms-input-group"><label>Görev (TR) *</label><input type="text" id="doc_title_tr" required placeholder="Omurga Cerrahisi Uzmanı"></div>
+          <div class="cms-input-group"><label>Role (EN)</label><input type="text" id="doc_title_en" placeholder="Spine Surgery Specialist"></div>
+        </div>
+        <div class="cms-grid-2">
+          <div class="cms-input-group"><label>Eğitim</label><input type="text" id="doc_edu" placeholder="İstanbul Tıp Fakültesi"></div>
+          <div class="cms-input-group"><label>Yabancı Diller</label><input type="text" id="doc_langs" value="Türkçe, İngilizce"></div>
+        </div>
+        <div class="cms-input-group">
+          <label>Portre Görseli</label>
+          <select id="doc_img">
+            <option value="/phd-teknoloji-ortopedi/assets/media/doctor-1.jpg">Portre 1</option>
+            <option value="/phd-teknoloji-ortopedi/assets/media/doctor-2.jpg">Portre 2</option>
+            <option value="/phd-teknoloji-ortopedi/assets/media/doctor-3.jpg">Portre 3</option>
+            <option value="/phd-teknoloji-ortopedi/assets/media/doctor-4.jpg">Portre 4</option>
+          </select>
+        </div>
+        <div class="cms-input-group"><label>Uzmanlık Açıklaması (TR)</label><textarea id="doc_spec_tr" rows="2"></textarea></div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px;">
+          <button type="button" class="cms-btn cms-btn-ghost" onclick="document.getElementById('cmsDoctorModal').classList.remove('open')">İptal</button>
+          <button type="submit" class="cms-btn cms-btn-primary">✓ Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="cms-toast" id="cmsToast">✓ Kaydedildi!</div>
+
+  <script src="/phd-teknoloji-ortopedi/assets/js/cms-admin.js" defer></script>
+</body>
+</html>

@@ -1,10 +1,9 @@
 /*
-Theme Name: PHD Teknoloji Orthopedics
-Theme URI: https://www.rightchoiceturkiye.com
-Author: Kerem Aydin - PHD Teknoloji
-Description: Responsive International Health Tourism & Orthopedic Surgery WordPress Theme (Polylang TR/EN Compatible) - Right Choice Turkiye
-Version: 1.0.0
-Text Domain: phd-orthopedics
+PHD Teknoloji — Right Choice Turkiye
+Custom CMS Responsive Stylesheet (HTML5 / CSS3 / ES6+ JavaScript)
+Author: Kerem Aydin (20251129063)
+URL: https://www.rightchoiceturkiye.com
+Version: 2.0.0
 */
 
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
@@ -110,7 +109,7 @@ a {
   color: var(--phd-sky);
 }
 
-/* Polylang Language Switcher */
+/* Bilingual TR/EN Language Switcher */
 .phd-lang-switcher {
   display: inline-flex;
   align-items: center;

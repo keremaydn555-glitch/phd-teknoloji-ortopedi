@@ -1,0 +1,479 @@
+{
+  "version": "1.0.0",
+  "engine": "PHD Custom CMS (HTML5 / CSS3 / ES6+ JavaScript / JSON / localStorage)",
+  "updatedAt": "2026-12-29",
+  "settings": {
+    "brandName": "PHD Teknoloji",
+    "slogan": "Right Choice Turkiye",
+    "domain": "www.rightchoiceturkiye.com",
+    "email": "info@rightchoiceturkiye.com",
+    "phone": "+90 (850) 777 00 22",
+    "address": "Halaskargazi Cad. No: 142, Şişli / İstanbul",
+    "tr": {
+      "topbarNotice": "T.C. Sağlık Bakanlığı Yetki Belgeli Uluslararası Ortopedik Cerrahi Merkezi",
+      "heroTitle": "Ortopedik Cerrahide Robotik Hassasiyet ve Güven",
+      "heroSubtitle": "PHD Teknoloji Ortopedi ve Travmatoloji Merkezi olarak; T.C. Sağlık Bakanlığı Uluslararası Sağlık Turizmi Yetki Belgesi ve JCI akreditasyonu standartlarında robotik diz-kalça protezi, 4K artroskopik spor cerrahisi ve omurga cerrahisi çözümlerini dünyanın 45’ten fazla ülkesinden gelen hastalarımıza sunuyoruz."
+    },
+    "en": {
+      "topbarNotice": "Ministry of Health Authorized International Orthopedic Surgery Center",
+      "heroTitle": "Robotic Precision & Excellence in Orthopedic Surgery",
+      "heroSubtitle": "At PHD Teknoloji Orthopedic Surgery & Traumatology Hospital, authorized by the Turkish Ministry of Health and operating at JCI accreditation standards, we provide robotic knee & hip replacement, 4K sports arthroscopy, and spine surgery for patients from over 48 countries."
+    }
+  },
+  "pages": [
+    {
+      "id": 1,
+      "route": "/phd-teknoloji-ortopedi/crm/",
+      "title": "PHD Teknoloji — Uluslararası Sağlık Turizmi CRM Sistemi",
+      "lang": "tr",
+      "type": "crm",
+      "status": "Yayında",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": 2,
+      "route": "/phd-teknoloji-ortopedi/doktorlar/",
+      "title": "Doktorlar",
+      "lang": "tr",
+      "type": "page",
+      "status": "Yayında",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": 3,
+      "route": "/phd-teknoloji-ortopedi/en/appointment/",
+      "title": "Book a Free Orthopedic Appointment",
+      "lang": "en",
+      "type": "page",
+      "status": "Yayında",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": 4,
+      "route": "/phd-teknoloji-ortopedi/en/arthroscopic-acl-reconstruction-sports-injuries-recovery/",
+      "title": "Arthroscopic ACL Reconstruction in Sports Injuries and Recovery Timeline",
+      "lang": "en",
+      "type": "article",
+      "status": "Yayında",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": 5,
+      "route": "/phd-teknoloji-ortopedi/en/articles/",
+      "title": "Articles",
+      "lang": "en",
+      "type": "page",
+      "status": "Yayında",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": 6,
+      "route": "/phd-teknoloji-ortopedi/en/contact/",
+      "title": "Contact",
+      "lang": "en",
+      "type": "page",
+      "status": "Yayında",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": 7,
+      "route": "/phd-teknoloji-ortopedi/en/corporate/",
+      "title": "Corporate",
+      "lang": "en",
+      "type": "page",
+      "status": "Yayında",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": 8,
+      "route": "/phd-teknoloji-ortopedi/en/crm-portal/",
+      "title": "PHD Teknoloji — Health Tourism CRM Suite",
+      "lang": "en",
+      "type": "crm",
+      "status": "Yayında",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": 9,
+      "route": "/phd-teknoloji-ortopedi/en/doctors/",
+      "title": "Doctors",
+      "lang": "en",
+      "type": "page",
+      "status": "Yayında",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": 10,
+      "route": "/phd-teknoloji-ortopedi/en/gallery/",
+      "title": "Gallery",
+      "lang": "en",
+      "type": "page",
+      "status": "Yayında",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": 11,
+      "route": "/phd-teknoloji-ortopedi/en/home/",
+      "title": "Robotic Precision & Excellence in Orthopedic Surgery",
+      "lang": "en",
+      "type": "page",
+      "status": "Yayında",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": 12,
+      "route": "/phd-teknoloji-ortopedi/en/key-things-to-know-robotic-knee-hip-replacement/",
+      "title": "Key Things to Know Before Robotic Knee and Hip Replacement Surgery",
+      "lang": "en",
+      "type": "article",
+      "status": "Yayında",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": 13,
+      "route": "/phd-teknoloji-ortopedi/en/medical-units/",
+      "title": "Medical Units",
+      "lang": "en",
+      "type": "page",
+      "status": "Yayında",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": 14,
+      "route": "/phd-teknoloji-ortopedi/galeri/",
+      "title": "Galeri",
+      "lang": "tr",
+      "type": "page",
+      "status": "Yayında",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": 15,
+      "route": "/phd-teknoloji-ortopedi/iletisim/",
+      "title": "İletişim",
+      "lang": "tr",
+      "type": "page",
+      "status": "Yayında",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": 16,
+      "route": "/phd-teknoloji-ortopedi/",
+      "title": "Ortopedik Cerrahide Robotik Hassasiyet ve Güven",
+      "lang": "tr",
+      "type": "page",
+      "status": "Yayında",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": 17,
+      "route": "/phd-teknoloji-ortopedi/kurumsal/",
+      "title": "Kurumsal",
+      "lang": "tr",
+      "type": "page",
+      "status": "Yayında",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": 18,
+      "route": "/phd-teknoloji-ortopedi/makaleler/",
+      "title": "Makaleler",
+      "lang": "tr",
+      "type": "page",
+      "status": "Yayında",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": 19,
+      "route": "/phd-teknoloji-ortopedi/randevu/",
+      "title": "Ücretsiz Online Randevu Sistemi",
+      "lang": "tr",
+      "type": "page",
+      "status": "Yayında",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": 20,
+      "route": "/phd-teknoloji-ortopedi/robotik-diz-ve-kalca-protezi-dikkat-edilmesi-gerekenler/",
+      "title": "Robotik Diz ve Kalça Protezi Ameliyatında Dikkat Edilmesi Gerekenler",
+      "lang": "tr",
+      "type": "article",
+      "status": "Yayında",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": 21,
+      "route": "/phd-teknoloji-ortopedi/spor-yaralanmalarinda-artroskopik-on-capraz-bag-tedavisi/",
+      "title": "Spor Yaralanmalarında Artroskopik Ön Çapraz Bağ (ACL) Tedavisi ve İyileşme Süreci",
+      "lang": "tr",
+      "type": "article",
+      "status": "Yayında",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": 22,
+      "route": "/phd-teknoloji-ortopedi/tibbi-birimler/",
+      "title": "Tıbbi Birimler",
+      "lang": "tr",
+      "type": "page",
+      "status": "Yayında",
+      "updatedAt": "2026-12-29"
+    }
+  ],
+  "articles": [
+    {
+      "id": 1,
+      "lang": "tr",
+      "slug": "/phd-teknoloji-ortopedi/spor-yaralanmalarinda-artroskopik-on-capraz-bag-tedavisi/",
+      "title": "Spor Yaralanmalarında Artroskopik Ön Çapraz Bağ (ACL) Tedavisi ve İyileşme Süreci",
+      "category": "Artroskopi ve Spor Cerrahisi",
+      "tags": [
+        "artroskopi",
+        "menisküs",
+        "ön çapraz bağ",
+        "rehabilitasyon",
+        "spor cerrahisi"
+      ],
+      "excerpt": "4K kapalı artroskopi yöntemiyle ön çapraz bağ rekonstrüksiyonu, menisküs dikişi ve izokinetik rehabilitasyon ile güvenli spora dönüş rehberi.",
+      "content": "Ön çapraz bağ (ACL) yaralanmaları, özellikle futbol, basketbol ve kayak gibi ani yön değiştirme gerektiren sporlarda sık görülür. PHD Teknoloji bünyesinde 4K yüksek çözünürlüklü artroskopik sistemler kullanılarak yapılan kapalı bağ onarımlarında doku travması en aza indirilir ve hastalar ertesi gün rehabilitasyon programına başlatılır.",
+      "image": "/phd-teknoloji-ortopedi/assets/media/arthroscopy-sports.jpg",
+      "date": "2026-12-10",
+      "author": "Doç. Dr. Elif Soylu"
+    },
+    {
+      "id": 2,
+      "lang": "tr",
+      "slug": "/phd-teknoloji-ortopedi/robotik-diz-ve-kalca-protezi-dikkat-edilmesi-gerekenler/",
+      "title": "Robotik Diz ve Kalça Protezi Ameliyatlarında Dikkat Edilmesi Gerekenler",
+      "category": "Robotik Eklem Protezi",
+      "tags": [
+        "robotik cerrahi",
+        "diz protezi",
+        "kalça protezi",
+        "ortopedi",
+        "makoplasty"
+      ],
+      "excerpt": "3 Tesla MR ve 3B BT haritalama ile gerçekleştirilen robotik diz ve kalça protezi operasyonları öncesi ve sonrası bilinmesi gereken kritik adımlar.",
+      "content": "MAKO SmartRobotics™ teknolojisi ile hastaya özel 3 boyutlu kemik modeli çıkarılarak protez yerleşimi milimetrik hassasiyetle planlanır. Bu yöntem sağlıklı kemik ve bağ dokularının korunmasını, ameliyat sonrası ağrının azalmasını ve daha hızlı günlük yaşama dönüşü destekler.",
+      "image": "/phd-teknoloji-ortopedi/assets/media/robotic-ortho-surgery.jpg",
+      "date": "2026-12-12",
+      "author": "Prof. Dr. Selim Karahan"
+    },
+    {
+      "id": 3,
+      "lang": "en",
+      "slug": "/phd-teknoloji-ortopedi/en/arthroscopic-acl-reconstruction-sports-injuries-recovery/",
+      "title": "Arthroscopic ACL Reconstruction for Sports Injuries & Safe Recovery Roadmap",
+      "category": "Arthroscopy & Sports Surgery",
+      "tags": [
+        "arthroscopy",
+        "ACL",
+        "meniscus",
+        "rehabilitation",
+        "sports medicine"
+      ],
+      "excerpt": "Minimally invasive 4K arthroscopic ACL reconstruction, meniscus preservation, and isokinetic rehabilitation milestones for athletes.",
+      "content": "ACL injuries are common in pivoting sports. Using 4K minimally invasive arthroscopy at PHD Teknoloji, our orthopedic sports team preserves healthy soft tissue and starts personalized physical therapy immediately for a safer return to sport.",
+      "image": "/phd-teknoloji-ortopedi/assets/media/arthroscopy-sports.jpg",
+      "date": "2026-12-10",
+      "author": "Assoc. Prof. Elif Soylu"
+    },
+    {
+      "id": 4,
+      "lang": "en",
+      "slug": "/phd-teknoloji-ortopedi/en/key-things-to-know-robotic-knee-hip-replacement/",
+      "title": "Key Things to Know About Robotic Knee & Hip Replacement Surgery",
+      "category": "Robotic Joint Replacement",
+      "tags": [
+        "robotic surgery",
+        "knee replacement",
+        "hip replacement",
+        "orthopedics"
+      ],
+      "excerpt": "Pre-op 3D planning, implant longevity, VIP medical travel logistics, and early mobilization tips for international joint replacement patients.",
+      "content": "With MAKO SmartRobotics™ 3D CT-based surgical mapping, orthopedic surgeons align knee and hip implants to each patient’s natural biomechanics, improving comfort, tissue preservation, and recovery speed.",
+      "image": "/phd-teknoloji-ortopedi/assets/media/robotic-ortho-surgery.jpg",
+      "date": "2026-12-12",
+      "author": "Prof. Selim Karahan, MD"
+    }
+  ],
+  "doctors": [
+    {
+      "id": 1,
+      "name": "Prof. Dr. Selim Karahan",
+      "title_tr": "Bölüm Başkanı • Robotik Protez",
+      "title_en": "Department Chair • Robotic Arthroplasty",
+      "specialty_tr": "Robotik diz ve kalça protezi (MAKOplasty) ile kompleks revizyon artroplasti cerrahisinde 24 yıllık deneyim.",
+      "specialty_en": "24 years of experience in robotic knee & hip replacement (MAKOplasty) and complex revision arthroplasty.",
+      "experience": "24 Yıl",
+      "languages": "Türkçe, İngilizce, Almanca",
+      "education": "İ.Ü. Cerrahpaşa Tıp Fakültesi / HSS New York",
+      "image": "/phd-teknoloji-ortopedi/assets/media/doctor-1.jpg"
+    },
+    {
+      "id": 2,
+      "name": "Doç. Dr. Elif Soylu",
+      "title_tr": "Artroskopi & Spor Cerrahisi",
+      "title_en": "Arthroscopy & Sports Surgery",
+      "specialty_tr": "Ön çapraz bağ (ACL) rekonstrüksiyonu, menisküs kök onarımı ve biyolojik kıkırdak rejenerasyonu.",
+      "specialty_en": "ACL reconstruction, meniscus root repair, shoulder arthroscopy, and biological cartilage regeneration.",
+      "experience": "15 Yıl",
+      "languages": "Türkçe, İngilizce",
+      "education": "Hacettepe Tıp / Münih Spor Ortopedisi",
+      "image": "/phd-teknoloji-ortopedi/assets/media/doctor-2.jpg"
+    },
+    {
+      "id": 3,
+      "name": "Op. Dr. Murat Demirtaş",
+      "title_tr": "Omurga & Skolyoz Cerrahisi",
+      "title_en": "Spine & Scoliosis Surgery",
+      "specialty_tr": "3B navigasyon destekli skolyoz düzeltme, mikrocerrahi bel/boyun fıtığı ve minimal invaziv stabilizasyon.",
+      "specialty_en": "3D navigation-assisted scoliosis correction, microsurgical disc surgery, and minimally invasive stabilization.",
+      "experience": "14 Yıl",
+      "languages": "Türkçe, İngilizce, Arapça",
+      "education": "Ankara Üniversitesi Tıp Fakültesi",
+      "image": "/phd-teknoloji-ortopedi/assets/media/doctor-3.jpg"
+    },
+    {
+      "id": 4,
+      "name": "Op. Dr. Zeynep Aksoy",
+      "title_tr": "El Mikrocerrahisi & Pediatrik Ortopedi",
+      "title_en": "Hand Microsurgery & Pediatric Orthopedics",
+      "specialty_tr": "El bileği mikrocerrahisi, sinir sıkışmaları ve çocuk ortopedisi deformite düzeltme tedavileri.",
+      "specialty_en": "Hand and wrist microsurgery, peripheral nerve repair, and pediatric orthopedic deformity care.",
+      "experience": "12 Yıl",
+      "languages": "Türkçe, İngilizce, Fransızca",
+      "education": "Ege Üniversitesi Tıp Fakültesi",
+      "image": "/phd-teknoloji-ortopedi/assets/media/doctor-4.jpg"
+    }
+  ],
+  "media": [
+    {
+      "id": 1,
+      "filename": "arthroscopy-sports.jpg",
+      "url": "/phd-teknoloji-ortopedi/assets/media/arthroscopy-sports.jpg",
+      "title": "4K Artroskopi ve Spor Cerrahisi Ünitesi",
+      "type": "image",
+      "sizeKB": 92,
+      "category": "Hastane & Galeri"
+    },
+    {
+      "id": 2,
+      "filename": "doctor-1.jpg",
+      "url": "/phd-teknoloji-ortopedi/assets/media/doctor-1.jpg",
+      "title": "Prof. Dr. Selim Karahan — Portre",
+      "type": "image",
+      "sizeKB": 50,
+      "category": "Doktorlar"
+    },
+    {
+      "id": 3,
+      "filename": "doctor-2.jpg",
+      "url": "/phd-teknoloji-ortopedi/assets/media/doctor-2.jpg",
+      "title": "Doç. Dr. Elif Soylu — Portre",
+      "type": "image",
+      "sizeKB": 47,
+      "category": "Doktorlar"
+    },
+    {
+      "id": 4,
+      "filename": "doctor-3.jpg",
+      "url": "/phd-teknoloji-ortopedi/assets/media/doctor-3.jpg",
+      "title": "Op. Dr. Murat Demirtaş — Portre",
+      "type": "image",
+      "sizeKB": 49,
+      "category": "Doktorlar"
+    },
+    {
+      "id": 5,
+      "filename": "doctor-4.jpg",
+      "url": "/phd-teknoloji-ortopedi/assets/media/doctor-4.jpg",
+      "title": "Op. Dr. Zeynep Aksoy — Portre",
+      "type": "image",
+      "sizeKB": 47,
+      "category": "Doktorlar"
+    },
+    {
+      "id": 6,
+      "filename": "hospital-exterior.jpg",
+      "url": "/phd-teknoloji-ortopedi/assets/media/hospital-exterior.jpg",
+      "title": "Modern Hastane Kampüsü (Şişli / İstanbul)",
+      "type": "image",
+      "sizeKB": 182,
+      "category": "Hastane & Galeri"
+    },
+    {
+      "id": 7,
+      "filename": "phd-favicon.png",
+      "url": "/phd-teknoloji-ortopedi/assets/media/phd-favicon.png",
+      "title": "PHD Teknoloji — Site İkonu (Favicon)",
+      "type": "image",
+      "sizeKB": 10,
+      "category": "Logo & Marka"
+    },
+    {
+      "id": 8,
+      "filename": "phd-logo-dark.png",
+      "url": "/phd-teknoloji-ortopedi/assets/media/phd-logo-dark.png",
+      "title": "PHD Teknoloji — Koyu Kurumsal Logo",
+      "type": "image",
+      "sizeKB": 12,
+      "category": "Logo & Marka"
+    },
+    {
+      "id": 9,
+      "filename": "phd-logo-white.png",
+      "url": "/phd-teknoloji-ortopedi/assets/media/phd-logo-white.png",
+      "title": "PHD Teknoloji — Beyaz Kurumsal Logo",
+      "type": "image",
+      "sizeKB": 10,
+      "category": "Logo & Marka"
+    },
+    {
+      "id": 10,
+      "filename": "phd-orthopedics-promo.mp4",
+      "url": "/phd-teknoloji-ortopedi/assets/media/phd-orthopedics-promo.mp4",
+      "title": "Kurumsal Ortopedi Tanıtım Videosu (HD 21 sn)",
+      "type": "video",
+      "sizeKB": 1652,
+      "category": "Video"
+    },
+    {
+      "id": 11,
+      "filename": "rehab-physiotherapy.jpg",
+      "url": "/phd-teknoloji-ortopedi/assets/media/rehab-physiotherapy.jpg",
+      "title": "Robotik Fizik Tedavi ve Rehabilitasyon Salonu",
+      "type": "image",
+      "sizeKB": 148,
+      "category": "Hastane & Galeri"
+    },
+    {
+      "id": 12,
+      "filename": "robotic-ortho-surgery.jpg",
+      "url": "/phd-teknoloji-ortopedi/assets/media/robotic-ortho-surgery.jpg",
+      "title": "MAKO Robotik Diz ve Kalça Ameliyathanesi",
+      "type": "image",
+      "sizeKB": 140,
+      "category": "Hastane & Galeri"
+    },
+    {
+      "id": 13,
+      "filename": "spine-surgery-unit.jpg",
+      "url": "/phd-teknoloji-ortopedi/assets/media/spine-surgery-unit.jpg",
+      "title": "Bilgisayar Destekli Omurga & Skolyoz Ünitesi",
+      "type": "image",
+      "sizeKB": 101,
+      "category": "Hastane & Galeri"
+    },
+    {
+      "id": 14,
+      "filename": "vip-patient-suite.jpg",
+      "url": "/phd-teknoloji-ortopedi/assets/media/vip-patient-suite.jpg",
+      "title": "5 Yıldızlı VIP Hasta Süiti",
+      "type": "image",
+      "sizeKB": 120,
+      "category": "Hastane & Galeri"
+    }
+  ],
+  "customGallery": []
+}
