@@ -70,6 +70,7 @@
   }
 
   function saveCms() {
+    cms.updatedAt = new Date().toISOString();
     safeStorageSet(localStorage, CMS_KEY, JSON.stringify(cms));
   }
 
@@ -296,6 +297,36 @@
       .join('');
 
     document.getElementById('mediaCountBadge').textContent = `${cms.media.length} Dosya`;
+    const customWrap = document.getElementById('cmsCustomGalleryWrap');
+    if (customWrap) {
+      const customList = Array.isArray(cms.customGallery) ? cms.customGallery : [];
+      if (!customList.length) {
+        customWrap.innerHTML = '';
+      } else {
+        customWrap.innerHTML = `
+          <div style="font-size:0.8rem;font-weight:800;color:var(--navy-dark);margin-bottom:8px;">Eklenen Galeri Öğeleri (${customList.length})</div>
+          <div class="cms-grid-4">
+            ${customList
+              .map(
+                (item, idx) => `
+              <div class="cms-media-card">
+                <div class="cms-media-thumb" style="height:105px;">
+                  <img src="${esc(item.url)}" alt="${esc(item.title)}" loading="lazy">
+                </div>
+                <div class="cms-media-body" style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <div style="min-width:0;">
+                    <strong style="display:block;font-size:0.78rem;color:#071e3d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(item.title)}</strong>
+                    <div style="font-size:0.7rem;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(item.desc || '')}</div>
+                  </div>
+                  <button type="button" class="cms-btn cms-btn-danger cms-btn-sm" onclick="deleteCustomGalleryItem(${idx})">🗑️</button>
+                </div>
+              </div>`
+              )
+              .join('')}
+          </div>`;
+      }
+    }
+
     const grid = document.getElementById('cmsMediaGrid');
     grid.innerHTML = cms.media
       .map(
@@ -540,7 +571,15 @@
       showToast('✓ Doktor kaydı güncellendi!');
     });
 
-    // Gallery add
+    // Gallery add & delete
+    window.deleteCustomGalleryItem = function (idx) {
+      if (!Array.isArray(cms.customGallery)) return;
+      cms.customGallery.splice(idx, 1);
+      saveCms();
+      renderMedia();
+      showToast('✓ Galeri öğesi silindi');
+    };
+
     document.getElementById('cmsGalleryAddForm').addEventListener('submit', (e) => {
       e.preventDefault();
       cms.customGallery = cms.customGallery || [];
@@ -550,6 +589,7 @@
         desc: document.getElementById('gal_desc').value.trim(),
       });
       saveCms();
+      renderMedia();
       e.target.reset();
       showToast('✓ Yeni galeri öğesi /galeri/ sayfasına eklendi!');
     });
