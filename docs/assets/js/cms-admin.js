@@ -29,13 +29,53 @@
     t._timer = setTimeout(() => t.classList.remove('show'), 2600);
   }
 
+  function safeStorageGet(store, key) {
+    try {
+      return store.getItem(key);
+    } catch {
+      return null;
+    }
+  }
+
+  function safeStorageSet(store, key, val) {
+    try {
+      store.setItem(key, val);
+    } catch {}
+  }
+
+  function safeStorageRemove(store, key) {
+    try {
+      store.removeItem(key);
+    } catch {}
+  }
+
+  function getDefaultFallbackCms() {
+    return {
+      settings: {
+        brandName: 'PHD Teknoloji',
+        slogan: 'Right Choice Turkiye',
+        domain: 'www.rightchoiceturkiye.com',
+        phone: '+90 (850) 777 00 22',
+        email: 'info@rightchoiceturkiye.com',
+        address: 'Şişli / İstanbul',
+        tr: { topbarNotice: '', heroTitle: '', heroSubtitle: '' },
+        en: { topbarNotice: '', heroTitle: '', heroSubtitle: '' },
+      },
+      pages: [],
+      articles: [],
+      doctors: [],
+      media: [],
+      customGallery: [],
+    };
+  }
+
   function saveCms() {
-    localStorage.setItem(CMS_KEY, JSON.stringify(cms));
+    safeStorageSet(localStorage, CMS_KEY, JSON.stringify(cms));
   }
 
   async function loadInitialCms() {
     try {
-      const raw = localStorage.getItem(CMS_KEY);
+      const raw = safeStorageGet(localStorage, CMS_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && parsed.settings && Array.isArray(parsed.pages)) {
@@ -43,15 +83,30 @@
         }
       }
     } catch {}
-    const res = await fetch(`${BASE}/data/cms-seed.json?v=${Date.now()}`);
-    const seed = await res.json();
-    localStorage.setItem(CMS_KEY, JSON.stringify(seed));
-    return seed;
+
+    const stamp = Date.now();
+    const candidates = [
+      `../data/cms-seed.json?v=${stamp}`,
+      `${BASE}/data/cms-seed.json?v=${stamp}`,
+    ];
+    for (const url of candidates) {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) continue;
+        const seed = await res.json();
+        if (seed && seed.settings && Array.isArray(seed.pages)) {
+          safeStorageSet(localStorage, CMS_KEY, JSON.stringify(seed));
+          return seed;
+        }
+      } catch {}
+    }
+
+    return getDefaultFallbackCms();
   }
 
   function loadCrmPatients() {
     try {
-      const raw = localStorage.getItem(CRM_KEY);
+      const raw = safeStorageGet(localStorage, CRM_KEY);
       if (!raw) return [];
       const parsed = JSON.parse(raw);
       return Array.isArray(parsed.patients) ? parsed.patients : [];
@@ -298,7 +353,15 @@
     renderLeads();
   }
 
-  function showApp() {
+  let cmsReadyPromise = null;
+
+  async function showApp() {
+    if (!cms && cmsReadyPromise) {
+      cms = await cmsReadyPromise;
+    }
+    if (!cms) {
+      cms = getDefaultFallbackCms();
+    }
     document.getElementById('cmsLoginView').style.display = 'none';
     document.getElementById('cmsAppShell').classList.add('active');
     renderAll();
@@ -308,8 +371,12 @@
     }
   }
 
-  document.addEventListener('DOMContentLoaded', async () => {
-    cms = await loadInitialCms();
+  function initAdmin() {
+    // Load CMS data in the background so login buttons are always interactive immediately
+    cmsReadyPromise = loadInitialCms().then((data) => {
+      cms = data;
+      return data;
+    });
 
     // Wire sidebar navigation
     document.querySelectorAll('.cms-nav-btn').forEach((btn) => {
@@ -340,7 +407,7 @@
       btnLoginSubmit.focus();
     });
 
-    loginForm.addEventListener('submit', (e) => {
+    loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const user = loginUser.value.trim();
       const pass = loginPass.value;
@@ -350,9 +417,19 @@
         loginPass.value = '';
         loginPass.type = 'password';
         btnTogglePass.textContent = '👁️';
-        sessionStorage.setItem(AUTH_KEY, '1');
-        sessionStorage.setItem(AUTH_USER_KEY, user);
-        showApp();
+        safeStorageSet(sessionStorage, AUTH_KEY, '1');
+        safeStorageSet(sessionStorage, AUTH_USER_KEY, user);
+        const origText = btnLoginSubmit.textContent;
+        if (!cms) {
+          btnLoginSubmit.disabled = true;
+          btnLoginSubmit.textContent = 'Yükleniyor...';
+        }
+        try {
+          await showApp();
+        } finally {
+          btnLoginSubmit.disabled = false;
+          btnLoginSubmit.textContent = origText;
+        }
       } else {
         loginError.textContent = 'Hatalı kullanıcı adı veya şifre. Lütfen tekrar deneyin.';
         loginError.style.display = 'block';
@@ -365,8 +442,8 @@
     });
 
     document.getElementById('btnLogout').addEventListener('click', () => {
-      sessionStorage.removeItem(AUTH_KEY);
-      sessionStorage.removeItem(AUTH_USER_KEY);
+      safeStorageRemove(sessionStorage, AUTH_KEY);
+      safeStorageRemove(sessionStorage, AUTH_USER_KEY);
       loginForm.reset();
       loginPass.type = 'password';
       btnTogglePass.textContent = '👁️';
@@ -509,15 +586,21 @@
 
     document.getElementById('btnResetCms').addEventListener('click', async () => {
       if (!confirm('Tüm Özel CMS değişiklikleri sıfırlanıp varsayılan içerikler yüklensin mi?')) return;
-      localStorage.removeItem(CMS_KEY);
+      safeStorageRemove(localStorage, CMS_KEY);
       cms = await loadInitialCms();
       renderAll();
       showToast('✓ Varsayılan CMS verileri geri yüklendi!');
     });
 
     // Auto-open if already authenticated in this tab session
-    if (sessionStorage.getItem(AUTH_KEY) === '1') {
+    if (safeStorageGet(sessionStorage, AUTH_KEY) === '1') {
       showApp();
     }
-  });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAdmin);
+  } else {
+    initAdmin();
+  }
 })();
