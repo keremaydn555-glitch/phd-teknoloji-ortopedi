@@ -4,6 +4,9 @@
   const BASE = '/phd-teknoloji-ortopedi';
   const CMS_KEY = 'phd_custom_cms_v1';
   const AUTH_KEY = 'phd_custom_cms_auth';
+  const AUTH_USER_KEY = 'phd_custom_cms_user';
+  const VALID_USER = 'admin';
+  const VALID_PASS = 'phd2026';
   const CRM_KEY = 'phd_crm_static_v3';
 
   let cms = null;
@@ -314,12 +317,61 @@
     });
 
     // Login / Logout
-    document.getElementById('btnDemoLogin').addEventListener('click', () => {
-      sessionStorage.setItem(AUTH_KEY, '1');
-      showApp();
+    const loginForm = document.getElementById('cmsLoginForm');
+    const loginCard = document.querySelector('.cms-login-card');
+    const loginUser = document.getElementById('login_user');
+    const loginPass = document.getElementById('login_pass');
+    const loginError = document.getElementById('loginError');
+    const btnTogglePass = document.getElementById('btnTogglePass');
+    const btnFillDemo = document.getElementById('btnFillDemo');
+    const btnLoginSubmit = document.getElementById('btnLoginSubmit');
+
+    btnTogglePass.addEventListener('click', () => {
+      const isHidden = loginPass.type === 'password';
+      loginPass.type = isHidden ? 'text' : 'password';
+      btnTogglePass.textContent = isHidden ? '🙈' : '👁️';
     });
+
+    btnFillDemo.addEventListener('click', () => {
+      loginUser.value = VALID_USER;
+      loginPass.value = VALID_PASS;
+      loginError.style.display = 'none';
+      loginError.textContent = '';
+      btnLoginSubmit.focus();
+    });
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const user = loginUser.value.trim();
+      const pass = loginPass.value;
+      if (user.toLowerCase() === VALID_USER && pass === VALID_PASS) {
+        loginError.style.display = 'none';
+        loginError.textContent = '';
+        loginPass.value = '';
+        loginPass.type = 'password';
+        btnTogglePass.textContent = '👁️';
+        sessionStorage.setItem(AUTH_KEY, '1');
+        sessionStorage.setItem(AUTH_USER_KEY, user);
+        showApp();
+      } else {
+        loginError.textContent = 'Hatalı kullanıcı adı veya şifre. Lütfen tekrar deneyin.';
+        loginError.style.display = 'block';
+        loginCard.classList.remove('shake');
+        void loginCard.offsetWidth;
+        loginCard.classList.add('shake');
+        loginPass.value = '';
+        loginPass.focus();
+      }
+    });
+
     document.getElementById('btnLogout').addEventListener('click', () => {
       sessionStorage.removeItem(AUTH_KEY);
+      sessionStorage.removeItem(AUTH_USER_KEY);
+      loginForm.reset();
+      loginPass.type = 'password';
+      btnTogglePass.textContent = '👁️';
+      loginError.style.display = 'none';
+      loginError.textContent = '';
       document.getElementById('cmsAppShell').classList.remove('active');
       document.getElementById('cmsLoginView').style.display = 'flex';
     });
